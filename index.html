@@ -87,7 +87,7 @@
   .btn.primary{background:var(--accent);color:#0E141B;border-color:var(--accent);font-weight:500;}
   .btn.primary:hover{background:#f3b85f;color:#0E141B;}
 
-  /* HERO INTERACTIVE - the live task queue */
+  /* HERO INTERACTIVE - live warehouse floor */
   .queue-stage{
     border:1px solid var(--line);border-radius:12px;
     background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);
@@ -98,7 +98,7 @@
   .queue-canvas-wrap{position:relative;background:var(--bg);}
   #queueCanvas{display:block;width:100%;height:auto;}
   .queue-controls{display:flex;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);flex-wrap:wrap;}
-  .queue-controls label{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:9px;flex:1;min-width:140px;}
+  .queue-controls label{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:9px;flex:1 1 180px;min-width:180px;white-space:nowrap;}
   .queue-controls input[type=range]{flex:1;-webkit-appearance:none;height:3px;background:var(--line-bright);border-radius:2px;outline:none;}
   .queue-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg);}
   .queue-controls input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg);}
@@ -178,7 +178,7 @@
   /* STACK — interactive */
   .stack-meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:18px;}
   .stack-meta b{color:var(--accent);}
-  .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);}
+  .stack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);}
   .stack-col{padding:24px 22px;border-right:1px solid var(--line);}
   .stack-col:last-child{border-right:none;}
   .stack-col h4{font-family:var(--mono);font-size:11.5px;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid var(--line);}
@@ -256,8 +256,8 @@
     .metrics-grid{grid-template-columns:repeat(2,1fr);}
     .proj-body-inner{grid-template-columns:1fr;}
     .stack-grid{grid-template-columns:repeat(2,1fr);}
-    .stack-col:nth-child(2){border-right:none;}
-    .stack-col:nth-child(1),.stack-col:nth-child(2){border-bottom:1px solid var(--line);}
+    .stack-col:nth-child(even){border-right:none;}
+    .stack-col:not(:last-child){border-bottom:1px solid var(--line);}
     .job{grid-template-columns:1fr;gap:14px;}
     .edu, .about-grid{grid-template-columns:1fr;gap:18px;}
     .story-cols{grid-template-columns:1fr;gap:14px;}
@@ -311,7 +311,7 @@
         <div>
           <span class="hero-status"><span class="dot"></span> Open to New Grad SWE &amp; AI Engineer roles · US · open to relocation</span>
           <h1 class="name">Nitin Avula</h1>
-          <p class="hero-sub">Software engineer building <b>distributed systems</b>, <b>AI-powered backends</b>, and <b>production APIs</b>. Completing my M.S. in Computer Science at the University of Florida, May 2026.</p>
+          <p class="hero-sub">Software engineer building <b>distributed systems</b>, <b>AI-powered backends</b>, and <b>production APIs</b>. M.S. in Computer Science, University of Florida (May 2026).</p>
           <div class="cta-row">
             <a class="btn primary" href="mailto:nitina2505@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -332,29 +332,29 @@
           </div>
         </div>
 
-        <!-- LIVE QUEUE -->
-        <div class="queue-stage" aria-label="Live distributed task queue visualization">
+        <!-- LIVE WAREHOUSE FLOOR -->
+        <div class="queue-stage" aria-label="Live warehouse floor simulation: robots picking orders">
           <div class="queue-head">
-            <span>// live task queue · running</span>
-            <span class="live"><span class="dot"></span> ws://localhost</span>
+            <span>// live warehouse floor</span>
+            <a class="live" href="https://warehouse-wms-yh3k.onrender.com" target="_blank" rel="noopener" style="text-decoration:none"><span class="dot"></span> live app ↗</a>
           </div>
           <div class="queue-canvas-wrap">
             <canvas id="queueCanvas" width="520" height="280"></canvas>
           </div>
           <div class="queue-controls">
-            <label>arrival rate
-              <input type="range" id="rateSlider" min="0.3" max="3.5" step="0.1" value="1.4" aria-label="task arrival rate"/>
-              <span id="rateVal" style="color:var(--accent);min-width:38px;text-align:right;">1.4/s</span>
+            <label>order rate
+              <input type="range" id="rateSlider" min="0.2" max="2" step="0.1" value="0.6" aria-label="order arrival rate"/>
+              <span id="rateVal" style="color:var(--accent);min-width:38px;text-align:right;">0.6/s</span>
             </label>
-            <label>workers
-              <input type="range" id="workerSlider" min="1" max="6" step="1" value="3" aria-label="number of workers"/>
-              <span id="workerVal" style="color:var(--accent);min-width:38px;text-align:right;">3</span>
+            <label>robots
+              <input type="range" id="workerSlider" min="1" max="8" step="1" value="4" aria-label="number of robots"/>
+              <span id="workerVal" style="color:var(--accent);min-width:38px;text-align:right;">4</span>
             </label>
           </div>
           <div class="queue-stats">
-            <div class="qstat"><div class="num" id="statProcessed">0</div><div class="lab">processed</div></div>
-            <div class="qstat"><div class="num" id="statQueue">0</div><div class="lab">in queue</div></div>
-            <div class="qstat"><div class="num" id="statThru">0<span class="u">/s</span></div><div class="lab">throughput</div></div>
+            <div class="qstat"><div class="num" id="statProcessed">0</div><div class="lab">orders shipped</div></div>
+            <div class="qstat"><div class="num" id="statQueue">0</div><div class="lab">open orders</div></div>
+            <div class="qstat"><div class="num" id="statThru">0<span class="u">/4</span></div><div class="lab">robots busy</div></div>
           </div>
         </div>
       </div>
@@ -384,7 +384,7 @@
       <div class="edu reveal">
         <div class="edu-item">
           <div class="deg">M.S., Computer &amp; Information Science &amp; Engineering</div>
-          <div class="sch">University of Florida · Gainesville, FL</div>
+          <div class="sch">University of Florida · Gainesville, FL · GPA 3.7/4.0</div>
           <div class="yr">Aug 2024 — May 2026</div>
         </div>
         <div class="edu-item">
@@ -412,7 +412,6 @@
           <li>Built backend <b>microservices</b> for a genomic analytics platform with modular RESTful APIs, improving researcher query turnaround <span class="chip">30% faster</span></li>
           <li>Optimized <b>PostgreSQL</b> via index tuning, execution-plan analysis, and connection pooling, cutting average response latency <span class="chip">40% lower</span></li>
           <li>Architected resilient workflow orchestration with validation, retry handling, and fault isolation, lowering pipeline failure rates <span class="chip">25% fewer</span></li>
-          <li>Performed root-cause analysis and production debugging, and authored API/architecture documentation that accelerated onboarding</li>
           <li>Automated containerized deploys with <b>Jenkins</b>, rolling updates, and health monitoring, cutting deploy time from <span class="chip">20 → 6 min</span></li>
         </ul>
       </div>
@@ -443,13 +442,128 @@
       <div class="proj-list">
 
         <!-- PROJECT 1 -->
-        <article class="proj reveal" data-tech="go redis prometheus docker">
+        <article class="proj reveal" data-tech="python fastapi postgresql react typescript websockets ml">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
             <div class="proj-pnum">P01</div>
             <div>
-              <div class="proj-title">Distributed Task Queue
-                <span class="proj-updated"><span class="pulse-dot"></span>recently updated</span>
+              <div class="proj-title">Warehouse Inventory &amp; Fulfillment
+                <span class="proj-updated"><span class="pulse-dot"></span>live · featured</span>
               </div>
+              <div class="proj-tagline">Full-stack WMS · FastAPI + PostgreSQL + React · robot picking, demand forecasting &amp; order-routing agents · live over WebSockets</div>
+            </div>
+            <div class="proj-toggle">expand
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-body-inner">
+              <div class="proj-detail">
+                <p>A full-stack warehouse management system: <b>robots pick items</b>, <b>shelf cameras check stock</b>, <b>ML forecasts demand</b>, and <b>agents route and reroute orders</b>. People sign in with roles (viewer, operator, manager, admin) enforced on the server, and work on persistent data in PostgreSQL while the React UI updates live over WebSockets. The floor at the top of this page is a small model of it: robots planning A* pick tours and bins restocking from purchase orders.</p>
+                <p><b>Stock integrity first.</b> Every unit is explained by an append-only movement ledger that changes in the same transaction as on-hand stock; reservations take row locks (<code>SELECT … FOR UPDATE</code>) so two orders can never promise the same units, and a test asserts the ledger always sums to the shelf. Counts use optimistic checks to refuse lost updates, and a short count releases the newest promises and re-plans those orders at once.</p>
+                <p><b>The agents.</b> A fulfillment agent routes each order to the cheapest site that can ship it (distance × rate + robot backlog), splits greedily, or backorders — and re-plans when a site goes offline or stock arrives. Robots plan nearest-neighbour tours with <b>A*</b>. A nightly <b>ridge-regression forecaster</b> (trend, weekday and lag features) drafts purchase orders at a 95% service level for managers to approve. 112 tests run in CI against PostgreSQL 16; deploys to Render + Neon via Docker.</p>
+                <div class="proj-tags"><span class="tag hl">Python</span><span class="tag hl">FastAPI</span><span class="tag hl">PostgreSQL</span><span class="tag hl">React</span><span class="tag">TypeScript</span><span class="tag">WebSockets</span><span class="tag">SQLAlchemy / Alembic</span><span class="tag">Docker</span></div>
+                <a class="proj-repo" href="https://github.com/Nitin172503/warehouse-fulfillment" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
+                  View on GitHub ↗
+                </a>
+                <a class="proj-repo" style="margin-left:8px" href="https://warehouse-wms-yh3k.onrender.com" target="_blank" rel="noopener">Open live app ↗</a>
+                <a class="proj-repo" style="margin-left:8px" href="https://nitin172503.github.io/warehouse-fulfillment/" target="_blank" rel="noopener">Simulator ↗</a>
+              </div>
+              <div class="proj-diagram">
+                <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="arr4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EBA94A"/></marker>
+                  </defs>
+                  <rect x="12" y="14" width="336" height="28" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="180" y="32" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">React + TS · TanStack Query · live floor plans</text>
+                  <line x1="140" y1="42" x2="140" y2="58" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr4a)"/>
+                  <line x1="220" y1="58" x2="220" y2="44" stroke="#EBA94A" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#arr4a)"/>
+                  <text x="126" y="54" font-family="IBM Plex Mono" font-size="8" fill="#9FAEBD" text-anchor="end">HTTP /api</text>
+                  <text x="234" y="54" font-family="IBM Plex Mono" font-size="8" fill="#9FAEBD">WebSocket</text>
+                  <rect x="12" y="60" width="336" height="26" rx="5" fill="rgba(235,169,74,0.06)" stroke="#EBA94A"/>
+                  <text x="180" y="77" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">FastAPI routers · role-based auth · events after commit</text>
+                  <rect x="12" y="96" width="106" height="52" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="65" y="117" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">fulfillment</text>
+                  <text x="65" y="132" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">route · split · re-plan</text>
+                  <rect x="127" y="96" width="106" height="52" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="180" y="117" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">robots · A*</text>
+                  <text x="180" y="132" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">pick tours · cameras</text>
+                  <rect x="242" y="96" width="106" height="52" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="295" y="117" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">forecasting</text>
+                  <text x="295" y="132" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">ridge · reorder POs</text>
+                  <line x1="180" y1="148" x2="180" y2="164" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr4a)"/>
+                  <rect x="40" y="166" width="280" height="34" rx="5" fill="#151F2A" stroke="#EBA94A"/>
+                  <text x="180" y="181" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">PostgreSQL · stock + append-only ledger</text>
+                  <text x="180" y="194" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">row locks · one transaction</text>
+                  <text x="180" y="222" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">background worker · nightly retrain · backorder retries</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="proj reveal" data-tech="python llm playwright agents">
+          <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="proj-pnum">P02</div>
+            <div>
+              <div class="proj-title">Computer-Use Automation System
+                <span class="proj-updated"><span class="pulse-dot"></span>new</span>
+              </div>
+              <div class="proj-tagline">LLM agent discovers a web workflow once · replays it deterministically with no LLM · safety guardrails + human handoff</div>
+            </div>
+            <div class="proj-toggle">expand
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-body-inner">
+              <div class="proj-detail">
+                <p>An LLM agent <b>discovers</b> how to reach a goal on a live web app through an observe → decide → act loop, records the successful run as a typed, versioned <b>capability artifact</b>, and then <b>replays</b> it deterministically — no model in the loop — with structured error handling.</p>
+                <p><b>Perception is the seam.</b> A Playwright page becomes a compact accessibility-style element list, so the model targets "the button named X", not pixel coordinates. Each recorded step keeps a <b>ranked locator fallback chain</b> (test-id → ARIA role + name → id → text → CSS → XPath), resolved fresh on replay, plus an explicit checkpoint that proves the goal was reached.</p>
+                <p><b>Safety by construction.</b> One policy (domain and action allowlists, risk classes) guards both discovery and replay; a capability's risk is <b>derived</b> as the max of its steps, and irreversible steps escalate to a person on the same live browser session. The LLM sits behind a provider-agnostic interface with Anthropic and Gemini implementations.</p>
+                <div class="proj-tags"><span class="tag hl">Python</span><span class="tag hl">LLM Agents</span><span class="tag hl">Playwright</span><span class="tag">Pydantic</span><span class="tag">Anthropic / Gemini</span></div>
+                <a class="proj-repo" href="https://github.com/Nitin172503/computer-use-automation-system" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
+                  View on GitHub ↗
+                </a>
+              </div>
+              <div class="proj-diagram">
+                <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="arr5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EBA94A"/></marker>
+                  </defs>
+                  <rect x="12" y="14" width="336" height="28" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="180" y="32" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">perception · Playwright page → element list</text>
+                  <rect x="12" y="58" width="150" height="74" rx="6" fill="#1A2632" stroke="#33475A"/>
+                  <text x="87" y="78" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">discover</text>
+                  <text x="87" y="95" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">observe → decide → act</text>
+                  <text x="87" y="110" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">LLM tool calls</text>
+                  <text x="87" y="124" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">Anthropic · Gemini</text>
+                  <rect x="198" y="58" width="150" height="74" rx="6" fill="#1A2632" stroke="#EBA94A"/>
+                  <text x="273" y="78" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">replay</text>
+                  <text x="273" y="95" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">no LLM · deterministic</text>
+                  <text x="273" y="110" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">locator fallback chain</text>
+                  <text x="273" y="124" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">checkpoint verified</text>
+                  <rect x="100" y="148" width="160" height="34" rx="5" fill="rgba(235,169,74,0.06)" stroke="#EBA94A"/>
+                  <text x="180" y="163" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">capability artifact</text>
+                  <text x="180" y="176" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">typed · versioned · risk</text>
+                  <path d="M87 132 Q 87 165 98 165" fill="none" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr5a)"/>
+                  <path d="M262 165 Q 273 165 273 136" fill="none" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr5a)"/>
+                  <rect x="12" y="198" width="336" height="28" rx="5" fill="#1A2632" stroke="#D96D6D" stroke-dasharray="3,3"/>
+                  <text x="180" y="216" font-family="IBM Plex Mono" font-size="10" fill="#D96D6D" text-anchor="middle">safety policy · irreversible step → human handoff</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="proj reveal" data-tech="go redis prometheus docker">
+          <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="proj-pnum">P03</div>
+            <div>
+              <div class="proj-title">Distributed Task Queue</div>
               <div class="proj-tagline">Go · pluggable broker (memory/Redis) · Prometheus + Grafana · crash-safe with visibility-timeout reaper</div>
             </div>
             <div class="proj-toggle">expand
@@ -459,7 +573,7 @@
           <div class="proj-body">
             <div class="proj-body-inner">
               <div class="proj-detail">
-                <p>A priority-based distributed task queue in Go with a <b>pluggable broker</b> (in-memory <i>or</i> Redis — same application code), concurrent worker pool, and REST API. The live visualization in the hero is a small model of what this project actually implements.</p>
+                <p>A priority-based distributed task queue in Go with a <b>pluggable broker</b> (in-memory <i>or</i> Redis — same application code), concurrent worker pool, and REST API.</p>
                 <p><b>Crash-safe by design.</b> Redis dequeue is a single Lua script that atomically moves a task from pending into a processing ZSet scored by deadline — a task is never lost between "popped" and "marked processing." A background <b>visibility-timeout reaper</b> reclaims tasks whose workers died or hung, retrying them with the same priority-decay/max-retry path as an explicit failure. Handlers run with <b>bounded timeouts and panic recovery</b> so one bad task can't take down a worker.</p>
                 <p>Ships with a full <b>observability stack</b> — Prometheus metrics, alert rules, and a Grafana dashboard auto-provisioned via docker-compose. Operational hardening includes bearer-token auth, backpressure (queue-depth cap → 429), and a dead-letter path with an explicit retry endpoint.</p>
                 <div class="proj-tags"><span class="tag hl">Go</span><span class="tag hl">Redis</span><span class="tag hl">Prometheus</span><span class="tag hl">Grafana</span><span class="tag">Docker</span><span class="tag">Lua</span></div>
@@ -500,14 +614,12 @@
           </div>
         </article>
 
-        <!-- PROJECT 2 -->
+        <!-- PROJECT 4 -->
         <article class="proj reveal" data-tech="go react typescript llm docker">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P02</div>
+            <div class="proj-pnum">P04</div>
             <div>
-              <div class="proj-title">AI Software Engineering Copilot
-                <span class="proj-updated"><span class="pulse-dot"></span>recently updated</span>
-              </div>
+              <div class="proj-title">AI Software Engineering Copilot</div>
               <div class="proj-tagline">Upload a repo, get architecture review, bug detection &amp; refactor suggestions · Go + React · pluggable LLM backend</div>
             </div>
             <div class="proj-toggle">expand
@@ -567,10 +679,69 @@
         </article>
 
 
-        <!-- PROJECT 3 -->
+        <!-- PROJECT 5 -->
+        <article class="proj reveal" data-tech="python fastapi postgresql react typescript">
+          <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="proj-pnum">P05</div>
+            <div>
+              <div class="proj-title">Outfit AI
+                <span class="proj-updated"><span class="pulse-dot"></span>new</span>
+              </div>
+              <div class="proj-tagline">Wardrobe photos → outfit suggestions · from-scratch color-theory engine · FastAPI + PostgreSQL + React · live demo</div>
+            </div>
+            <div class="proj-toggle">expand
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-body-inner">
+              <div class="proj-detail">
+                <p>Upload photos of clothes (one image or a ZIP of many), get outfit suggestions, and save the ones you like into named libraries. <b>No external AI service</b> — dominant colors are pulled straight from the pixels with Pillow's median-cut quantizer.</p>
+                <p>A <b>from-scratch color-theory engine</b> classifies any set of colors as monochromatic, analogous, complementary, split-complementary or triadic. The suggestion generator pairs one item per category and ranks every combination by that score — fully deterministic, and the same engine powers the browsable Color Book, so the two always agree.</p>
+                <p>FastAPI + SQLAlchemy + Alembic on PostgreSQL with JWT auth; React + TypeScript (Vite) front end; deployed on Railway with a one-click demo account.</p>
+                <div class="proj-tags"><span class="tag hl">Python</span><span class="tag hl">FastAPI</span><span class="tag hl">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Pillow</span><span class="tag">JWT</span></div>
+                <a class="proj-repo" href="https://github.com/Nitin172503/ai-outfit-suggestion" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
+                  View on GitHub ↗
+                </a>
+                <a class="proj-repo" style="margin-left:8px" href="https://frontend-production-ac37.up.railway.app" target="_blank" rel="noopener">Live demo ↗</a>
+              </div>
+              <div class="proj-diagram">
+                <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="arr6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EBA94A"/></marker>
+                  </defs>
+                  <rect x="12" y="20" width="96" height="50" rx="6" fill="#1A2632" stroke="#33475A"/>
+                  <text x="60" y="41" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">upload</text>
+                  <text x="60" y="57" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">.jpg · .png · .zip</text>
+                  <rect x="132" y="20" width="96" height="50" rx="6" fill="#1A2632" stroke="#33475A"/>
+                  <text x="180" y="41" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">Pillow</text>
+                  <text x="180" y="57" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">median-cut colors</text>
+                  <rect x="252" y="20" width="96" height="50" rx="6" fill="#151F2A" stroke="#33475A"/>
+                  <text x="300" y="41" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">PostgreSQL</text>
+                  <text x="300" y="57" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">wardrobe items</text>
+                  <line x1="108" y1="45" x2="130" y2="45" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr6a)"/>
+                  <line x1="228" y1="45" x2="250" y2="45" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr6a)"/>
+                  <rect x="60" y="96" width="240" height="56" rx="6" fill="rgba(235,169,74,0.06)" stroke="#EBA94A"/>
+                  <text x="180" y="117" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">color-theory engine</text>
+                  <text x="180" y="134" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">mono · analogous · complementary · triadic</text>
+                  <line x1="300" y1="70" x2="250" y2="94" stroke="#EBA94A" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#arr6a)"/>
+                  <rect x="30" y="176" width="140" height="40" rx="6" fill="#1A2632" stroke="#33475A"/>
+                  <text x="100" y="200" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">ranked outfits</text>
+                  <rect x="190" y="176" width="140" height="40" rx="6" fill="#1A2632" stroke="#33475A"/>
+                  <text x="260" y="200" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">Color Book</text>
+                  <line x1="150" y1="152" x2="110" y2="174" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr6a)"/>
+                  <line x1="210" y1="152" x2="250" y2="174" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr6a)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 6 -->
         <article class="proj reveal" data-tech="java spring kafka">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P03</div>
+            <div class="proj-pnum">P06</div>
             <div>
               <div class="proj-title">Microservice Transaction System</div>
               <div class="proj-tagline">Async event streaming · Spring Boot + Kafka · 50 events/sec sustained</div>
@@ -643,9 +814,9 @@
           <h4>Languages</h4>
           <ul>
             <li class="stack-item" tabindex="0" data-tip="Distributed Task Queue and AI SWE Copilot backends — goroutines, channels, atomic primitives, Lua-scripted Redis dequeue.">Go<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Flask inference API at SmartInternz, drift-detection workflows, and preprocessing pipelines.">Python<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Warehouse WMS and Outfit AI backends (FastAPI), the computer-use agent (Playwright), plus inference and data pipelines at SmartInternz.">Python<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Microservice Transaction System on Spring Boot + Kafka.">Java<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="AI SWE Copilot frontend — React + typed API layer end-to-end.">TypeScript / JavaScript<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="React + TypeScript front ends for the Warehouse WMS (live WebSocket updates), Outfit AI, and the AI SWE Copilot.">TypeScript / JavaScript<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Coursework in systems programming.">C++<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="PostgreSQL tuning at Iconize, MySQL for transactional workloads, preprocessing pipelines at SmartInternz.">SQL<span class="hint">↘</span></li>
           </ul>
@@ -654,27 +825,37 @@
           <h4>Backend &amp; APIs</h4>
           <ul>
             <li class="stack-item" tabindex="0" data-tip="Microservice Transaction System: event streaming, idempotent consumers, integration tests.">Spring Boot<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Inference API at SmartInternz — P95 under 200ms with batching and validation.">FastAPI &amp; Flask<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Warehouse WMS and Outfit AI APIs — role-based auth, JWT, SQLAlchemy + Alembic; plus the inference API at SmartInternz (P95 under 200ms).">FastAPI &amp; Flask<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Backend services on Node.js with structured logging and rate limiting.">Node.js / Express<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Producer-consumer streaming in the Microservice Transaction System project.">Kafka<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Genomic analytics platform at Iconize — modular services with retry handling and fault isolation.">Microservices<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Live updates in the Warehouse WMS: events pushed over a WebSocket only after each database commit.">WebSockets &amp; event-driven<span class="hint">↘</span></li>
           </ul>
         </div>
         <div class="stack-col">
           <h4>AI &amp; ML</h4>
           <ul>
-            <li class="stack-item" tabindex="0" data-tip="AI SWE Copilot — one interface, two live implementations (Ollama offline, Gemini production).">LLM APIs (Ollama / Gemini)<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Bounded context-window management for arbitrarily large repos; structured JSON output with defensive parsing.">Context / structured output<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Traffic prediction at SmartInternz — 92% accuracy on 100K+ records.">Random Forest / Gradient Boosting<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Provider-agnostic LLM interfaces: Anthropic + Gemini in the computer-use agent, Ollama + Gemini in the AI SWE Copilot.">LLM APIs (Anthropic / OpenAI / Gemini / Ollama)<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="RAG pipelines, bounded context-window management for large repos, and structured JSON output with defensive parsing.">RAG &amp; structured outputs<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Traffic prediction at SmartInternz (92% accuracy); nightly ridge-regression demand forecasting in the Warehouse WMS.">Forecasting &amp; ensembles<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Preprocessing pipelines for high-volume datasets.">Pandas &amp; NumPy<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Automated drift detection triggering retraining workflows at SmartInternz.">Drift detection<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Computer-use system: LLM discovers a web workflow, then it replays deterministically with no model, guarded by a safety policy and human handoff.">LLM agents, tool calling &amp; Playwright<span class="hint">↘</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h4>Data</h4>
+          <ul>
+            <li class="stack-item" tabindex="0" data-tip="Iconize genomic platform (index tuning, pooling: 40% lower latency); Warehouse WMS ledger with row locks; Outfit AI.">PostgreSQL<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Relational and document stores for transactional and app workloads.">MySQL &amp; MongoDB<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="ORM models and versioned schema migrations in the Warehouse WMS and Outfit AI.">SQLAlchemy / Alembic<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Execution-plan analysis and index tuning that cut average API latency 40% at Iconize.">Query optimization<span class="hint">↘</span></li>
           </ul>
         </div>
         <div class="stack-col">
           <h4>Cloud &amp; DevOps</h4>
           <ul>
             <li class="stack-item" tabindex="0" data-tip="EC2 + CloudWatch dashboards and alarms — 35% faster anomaly detection at SmartInternz.">AWS (EC2, CloudWatch)<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Containerized every service I shipped; docker-compose for the observability stack.">Docker<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Containerized every service I shipped; docker-compose for the observability stack; Warehouse WMS deploys as a Docker image to Render.">Docker<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Rolling updates and readiness checks; cut deploy time from 20 to 6 minutes at Iconize.">Kubernetes<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Metrics, alert rules, and Grafana dashboards auto-provisioned for the Task Queue project.">Prometheus / Grafana<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Jenkins pipelines with rolling updates and health monitoring; GitHub Actions CI for the Go task queue.">Jenkins / GitHub Actions<span class="hint">↘</span></li>
@@ -774,20 +955,11 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ===== LIVE TASK QUEUE ===== */
+  /* ===== LIVE WAREHOUSE FLOOR (model of the Warehouse Inventory & Fulfillment project) ===== */
   const canvas = document.getElementById('queueCanvas');
   const ctx = canvas.getContext('2d');
-  // hi-DPI
-  function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = 280 * dpr;
-    canvas.style.height = '280px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  const H = 280, CELL = 20;
+  let W = 520, COLS = 26, ROWS = 14, OX = 0, OY = 0;
 
   const rateSlider = document.getElementById('rateSlider');
   const workerSlider = document.getElementById('workerSlider');
@@ -797,238 +969,238 @@
   const statQueue = document.getElementById('statQueue');
   const statThru = document.getElementById('statThru');
 
-  let arrivalRate = parseFloat(rateSlider.value);     // tasks/sec
-  let workerCount = parseInt(workerSlider.value, 10);
-  rateSlider.addEventListener('input', () => { arrivalRate = parseFloat(rateSlider.value); rateVal.textContent = arrivalRate.toFixed(1)+'/s'; });
-  workerSlider.addEventListener('input', () => { workerCount = parseInt(workerSlider.value, 10); workerVal.textContent = workerCount; rebuildWorkers(); });
+  let orderRate = parseFloat(rateSlider.value);   // orders / sec
+  let robotCount = parseInt(workerSlider.value, 10);
 
-  // entities
-  let tasks = [];         // in-flight tasks (moving toward queue or being processed)
-  let queue = [];         // queued tasks
-  let workers = [];
-  let processed = 0;
-  let failed = 0;
-  let throughputBucket = []; // timestamps of last completions
-  let lastSpawn = 0;
+  let blocked = [];   // blocked[r][c] = true for shelf cells
+  let bins = [];      // {r,c,fill,max,flash,restockAt}
+  let binAt = {};     // "r,c" -> bin
+  let dock = {r:0,c:0};
+  let robots = [];
+  let orders = [];    // open orders waiting for a robot
+  let shipped = 0;
+  let restocks = 0;
+  let lastOrder = 0;
   let lastFrame = performance.now();
+  let banner = null;  // {text, until}
 
-  function rebuildWorkers() {
-    workers = [];
-    const W = canvas.getBoundingClientRect().width;
-    for (let i=0; i<workerCount; i++){
-      workers.push({
-        x: W - 60,
-        y: 50 + i * (180/Math.max(workerCount,1)),
-        busy: false,
-        task: null,
-        progress: 0,
-        duration: 0
-      });
-    }
-  }
-  rebuildWorkers();
-
-  // task colors
-  function taskColor() { return '#EBA94A'; }
-
-  function spawnTask(now) {
-    const W = canvas.getBoundingClientRect().width;
-    tasks.push({
-      id: Math.floor(Math.random()*1e6),
-      x: 16, y: 140 + (Math.random()*40 - 20),
-      tx: 150, ty: 140,         // target = queue
-      state: 'enroute',
-      bornAt: now
-    });
-  }
-
-  function tick(now) {
-    const dt = Math.min(now - lastFrame, 60) / 1000; // sec
-    lastFrame = now;
-    const W = canvas.getBoundingClientRect().width;
-
-    // spawn by arrival rate (Poisson-ish)
-    if (now - lastSpawn > 1000/arrivalRate) {
-      spawnTask(now);
-      lastSpawn = now;
-    }
-
-    // move tasks toward queue
-    for (const t of tasks) {
-      if (t.state === 'enroute') {
-        const dx = t.tx - t.x, dy = t.ty - t.y;
-        const d = Math.hypot(dx,dy);
-        const speed = 180;
-        if (d < 2) { t.state = 'queued'; queue.push(t); }
-        else { t.x += (dx/d) * speed * dt; t.y += (dy/d) * speed * dt; }
+  function buildFloor() {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.getBoundingClientRect().width || 520;
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    COLS = Math.max(14, Math.floor((W - 8) / CELL));
+    ROWS = Math.floor((H - 8) / CELL);
+    OX = Math.floor((W - COLS * CELL) / 2); OY = Math.floor((H - ROWS * CELL) / 2);
+    blocked = Array.from({length: ROWS}, () => Array(COLS).fill(false));
+    bins = []; binAt = {};
+    const shelfRows = [];
+    for (let r = 2; r < ROWS - 3; r += 3) shelfRows.push(r);
+    const midGap = Math.floor((COLS + 3) / 2);
+    for (const r of shelfRows) {
+      for (let c = 4; c < COLS - 1; c++) {
+        if (c === midGap) continue;          // cross aisle
+        blocked[r][c] = true;
+        const max = 6;
+        const b = {r, c, fill: 2 + Math.floor(Math.random() * 5), max, flash: 0, restockAt: 0};
+        bins.push(b); binAt[r + ',' + c] = b;
       }
     }
-    tasks = tasks.filter(t => t.state === 'enroute');
+    dock = {r: ROWS - 2, c: 1};
+    rebuildRobots();
+  }
 
-    // assign queued tasks to free workers
-    for (const w of workers) {
-      if (!w.busy && queue.length > 0) {
-        const t = queue.shift();
-        w.busy = true;
-        w.task = t;
-        w.progress = 0;
-        // duration in seconds; some tasks "fail" and need retry (5% chance)
-        w.willFail = Math.random() < 0.05;
-        w.duration = 0.7 + Math.random() * 1.2;
-      }
+  function rebuildRobots() {
+    const keep = robots.slice(0, robotCount);
+    for (const r of robots.slice(robotCount)) if (r.order) orders.unshift(r.order);
+    robots = keep;
+    while (robots.length < robotCount) {
+      robots.push({x: dock.c, y: dock.r - robots.length % 3, path: [], stops: [], state: 'idle', wait: 0, order: null, id: robots.length});
     }
+  }
 
-    // advance work
-    for (const w of workers) {
-      if (w.busy) {
-        w.progress += dt / w.duration;
-        if (w.progress >= 1) {
-          if (w.willFail) {
-            // retry: requeue
-            failed++;
-            queue.push({...w.task, retried:true, x: w.x, y: w.y, tx: 150, ty: 140, state:'enroute'});
-            tasks.push(queue.pop());
-          } else {
-            processed++;
-            throughputBucket.push(now);
-          }
-          w.busy = false;
-          w.task = null;
-          w.progress = 0;
+  // A* on the grid (4-neighbour, Manhattan heuristic)
+  function astar(sr, sc, gr, gc) {
+    const key = (r, c) => r * COLS + c;
+    const open = [{r: sr, c: sc, g: 0, f: Math.abs(gr - sr) + Math.abs(gc - sc)}];
+    const came = new Map(), g = new Map([[key(sr, sc), 0]]);
+    while (open.length) {
+      let bi = 0; for (let i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
+      const cur = open.splice(bi, 1)[0];
+      if (cur.r === gr && cur.c === gc) {
+        const path = []; let k = key(gr, gc);
+        while (k !== key(sr, sc)) { path.unshift({r: Math.floor(k / COLS), c: k % COLS}); k = came.get(k); }
+        return path;
+      }
+      for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const r = cur.r + dr, c = cur.c + dc;
+        if (r < 0 || c < 0 || r >= ROWS || c >= COLS || blocked[r][c]) continue;
+        const ng = cur.g + 1, k = key(r, c);
+        if (ng < (g.get(k) ?? Infinity)) {
+          g.set(k, ng); came.set(k, key(cur.r, cur.c));
+          open.push({r, c, g: ng, f: ng + Math.abs(gr - r) + Math.abs(gc - c)});
         }
       }
     }
-
-    // trim throughput window to last 3s
-    while (throughputBucket.length && now - throughputBucket[0] > 3000) throughputBucket.shift();
-    const thru = (throughputBucket.length / 3).toFixed(1);
-
-    // limit visual queue length on screen but show real count
-    statProcessed.textContent = processed;
-    statQueue.textContent = queue.length;
-    statThru.innerHTML = thru + '<span class="u">/s</span>';
-
-    draw();
-    raf = requestAnimationFrame(tick);
+    return [];
   }
 
-  function draw() {
-    const rect = canvas.getBoundingClientRect();
-    const W = rect.width, H = 280;
-    ctx.clearRect(0,0,W,H);
+  // aisle cell next to a bin (shelves are picked from the aisle above or below)
+  function pickFace(b) {
+    if (b.r - 1 >= 0 && !blocked[b.r - 1][b.c]) return {r: b.r - 1, c: b.c};
+    return {r: b.r + 1, c: b.c};
+  }
 
-    // background grid (subtle)
-    ctx.strokeStyle = 'rgba(255,255,255,0.025)';
-    ctx.lineWidth = 1;
-    for (let y=0; y<H; y+=20){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  function newOrder(now) {
+    const lines = 1 + Math.floor(Math.random() * 3);
+    const avail = bins.filter(b => b.fill > 0);
+    if (!avail.length) return;
+    const picks = [];
+    for (let i = 0; i < lines && avail.length; i++) picks.push(avail.splice(Math.floor(Math.random() * avail.length), 1)[0]);
+    orders.push({picks, at: now});
+  }
 
-    // producer
-    ctx.fillStyle = '#1A2632';
-    ctx.strokeStyle = '#33475A';
-    ctx.lineWidth = 1;
-    roundRect(ctx, 12, 122, 50, 36, 5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#9FAEBD';
-    ctx.font = '10px IBM Plex Mono';
-    ctx.textAlign = 'center';
-    ctx.fillText('producer', 37, 144);
-
-    // queue box
-    const qx = 130, qy = 92, qw = 140, qh = 96;
-    ctx.fillStyle = '#151F2A';
-    ctx.strokeStyle = '#EBA94A';
-    roundRect(ctx, qx, qy, qw, qh, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#EBA94A';
-    ctx.font = '10px IBM Plex Mono';
-    ctx.fillText('queue', qx + qw/2, qy + 16);
-
-    // queue dots
-    const maxShow = 18;
-    const showN = Math.min(queue.length, maxShow);
-    for (let i=0; i<showN; i++){
-      const col = i % 6, row = Math.floor(i / 6);
-      const dx = qx + 14 + col * 19;
-      const dy = qy + 30 + row * 17;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 5, 0, Math.PI*2);
-      ctx.fillStyle = '#EBA94A';
-      ctx.fill();
+  // nearest-neighbour tour from the dock, then back to the dock
+  function planTour(robot, order) {
+    let cur = {r: Math.round(robot.y), c: Math.round(robot.x)};
+    const left = order.picks.slice(), stops = [];
+    while (left.length) {
+      let bi = 0, bd = Infinity;
+      left.forEach((b, i) => { const f = pickFace(b); const d = Math.abs(f.r - cur.r) + Math.abs(f.c - cur.c); if (d < bd) { bd = d; bi = i; } });
+      const b = left.splice(bi, 1)[0]; const f = pickFace(b);
+      stops.push({bin: b, face: f}); cur = f;
     }
-    if (queue.length > maxShow) {
-      ctx.fillStyle = '#9FAEBD';
-      ctx.font = '9px IBM Plex Mono';
-      ctx.fillText('+' + (queue.length - maxShow) + ' more', qx + qw/2, qy + qh - 6);
+    robot.stops = stops; robot.order = order; robot.state = 'toPick';
+    const first = stops[0].face;
+    robot.path = astar(Math.round(robot.y), Math.round(robot.x), first.r, first.c);
+  }
+
+  function tick(now) {
+    const dt = Math.min(now - lastFrame, 60) / 1000;
+    lastFrame = now;
+
+    if (now - lastOrder > 1000 / orderRate) { if (orders.length < 40) newOrder(now); lastOrder = now; }
+
+    // fulfillment: hand open orders to idle robots
+    for (const rb of robots) {
+      if (rb.state === 'idle' && orders.length) planTour(rb, orders.shift());
     }
 
-    // workers
-    for (const w of workers) {
-      ctx.fillStyle = '#1A2632';
-      ctx.strokeStyle = w.busy ? '#EBA94A' : '#33475A';
-      roundRect(ctx, w.x - 20, w.y - 14, 56, 28, 5); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = w.busy ? '#EBA94A' : '#9FAEBD';
-      ctx.font = '9.5px IBM Plex Mono';
-      ctx.textAlign = 'center';
-      ctx.fillText(w.busy ? 'working' : 'idle', w.x + 8, w.y + 3);
-      // progress bar
-      if (w.busy) {
-        ctx.fillStyle = 'rgba(235,169,74,0.25)';
-        ctx.fillRect(w.x - 18, w.y + 8, 52, 2);
-        ctx.fillStyle = '#EBA94A';
-        ctx.fillRect(w.x - 18, w.y + 8, 52 * w.progress, 2);
+    const speed = 8; // cells / sec
+    for (const rb of robots) {
+      if (rb.wait > 0) { rb.wait -= dt; continue; }
+      if (rb.path.length) {
+        const nx = rb.path[0];
+        const dx = nx.c - rb.x, dy = nx.r - rb.y, d = Math.hypot(dx, dy), step = speed * dt;
+        if (d <= step) { rb.x = nx.c; rb.y = nx.r; rb.path.shift(); }
+        else { rb.x += dx / d * step; rb.y += dy / d * step; }
+        continue;
+      }
+      if (rb.state === 'toPick') {
+        const s = rb.stops.shift();
+        if (s.bin.fill > 0) { s.bin.fill--; s.bin.flash = 1; }
+        rb.wait = 0.35;
+        if (rb.stops.length) { const f = rb.stops[0].face; rb.path = astar(rb.y, rb.x, f.r, f.c); }
+        else { rb.state = 'toDock'; rb.path = astar(rb.y, rb.x, dock.r, dock.c); }
+      } else if (rb.state === 'toDock') {
+        shipped++; rb.order = null; rb.state = 'idle'; rb.wait = 0.25;
       }
     }
 
-    // arrows: producer → queue, queue → workers
-    ctx.strokeStyle = 'rgba(235,169,74,0.45)';
-    ctx.lineWidth = 1;
-    arrow(ctx, 62, 140, 128, 140);
-    for (const w of workers) {
-      arrow(ctx, qx + qw, qy + qh/2, w.x - 22, w.y);
+    // replenishment: low bins get a purchase order, received after a lead time
+    for (const b of bins) {
+      if (b.fill <= 1 && !b.restockAt) b.restockAt = now + 2500 + Math.random() * 2500;
+      if (b.restockAt && now >= b.restockAt) {
+        b.fill = b.max; b.restockAt = 0; b.flash = 1; restocks++;
+        banner = {text: 'PO received → bin restocked', until: now + 1400};
+      }
+      if (b.flash > 0) b.flash = Math.max(0, b.flash - dt * 1.8);
     }
 
-    // moving tasks
-    for (const t of tasks) {
-      ctx.beginPath();
-      ctx.arc(t.x, t.y, 4, 0, Math.PI*2);
-      ctx.fillStyle = taskColor();
-      ctx.fill();
+    const busy = robots.filter(r => r.state !== 'idle').length;
+    statProcessed.textContent = shipped;
+    statQueue.textContent = orders.length;
+    statThru.innerHTML = busy + '<span class="u">/' + robots.length + '</span>';
+
+    draw(now);
+    raf = requestAnimationFrame(tick);
+  }
+
+  const px = c => OX + c * CELL + CELL / 2;
+  const py = r => OY + r * CELL + CELL / 2;
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    // floor grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.03)'; ctx.lineWidth = 1;
+    for (let c = 0; c <= COLS; c++) { ctx.beginPath(); ctx.moveTo(OX + c * CELL + .5, OY); ctx.lineTo(OX + c * CELL + .5, OY + ROWS * CELL); ctx.stroke(); }
+    for (let r = 0; r <= ROWS; r++) { ctx.beginPath(); ctx.moveTo(OX, OY + r * CELL + .5); ctx.lineTo(OX + COLS * CELL, OY + r * CELL + .5); ctx.stroke(); }
+
+    // dock / pack station
+    ctx.fillStyle = 'rgba(235,169,74,0.08)'; ctx.strokeStyle = '#EBA94A';
+    roundRect(ctx, OX + 2, OY + (dock.r - 2) * CELL + 2, CELL * 3 - 4, CELL * 3 - 4, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#EBA94A'; ctx.font = '9px IBM Plex Mono'; ctx.textAlign = 'center';
+    ctx.fillText('dock', OX + CELL * 1.5, OY + (dock.r - 2) * CELL - 4);
+
+    // shelves + bins (fill level)
+    for (const b of bins) {
+      const x = OX + b.c * CELL + 2, y = OY + b.r * CELL + 3, w = CELL - 4, h = CELL - 6;
+      ctx.fillStyle = '#1A2632'; ctx.strokeStyle = b.restockAt ? '#D96D6D' : '#33475A';
+      roundRect(ctx, x, y, w, h, 2); ctx.fill(); ctx.stroke();
+      const fh = (h - 4) * (b.fill / b.max);
+      ctx.fillStyle = 'rgba(235,169,74,' + (0.35 + 0.5 * (b.fill / b.max)) + ')';
+      ctx.fillRect(x + 2, y + h - 2 - fh, w - 4, fh);
+      if (b.flash > 0) { ctx.strokeStyle = 'rgba(111,207,151,' + b.flash + ')'; ctx.lineWidth = 2; roundRect(ctx, x - 1, y - 1, w + 2, h + 2, 3); ctx.stroke(); ctx.lineWidth = 1; }
     }
+
+    // planned paths
+    for (const rb of robots) {
+      if (!rb.path.length) continue;
+      ctx.strokeStyle = 'rgba(235,169,74,0.35)'; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(px(rb.x), py(rb.y));
+      for (const p of rb.path) ctx.lineTo(px(p.c), py(p.r));
+      ctx.stroke(); ctx.setLineDash([]);
+      for (const s of rb.stops) { ctx.beginPath(); ctx.arc(px(s.face.c), py(s.face.r), 2.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(235,169,74,0.6)'; ctx.fill(); }
+    }
+
+    // robots
+    for (const rb of robots) {
+      const x = px(rb.x), y = py(rb.y);
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = rb.state === 'idle' ? '#1A2632' : '#EBA94A'; ctx.fill();
+      ctx.strokeStyle = rb.state === 'idle' ? '#9FAEBD' : '#0E141B'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 1;
+      if (rb.state === 'toDock') { ctx.fillStyle = '#0E141B'; ctx.fillRect(x - 2.5, y - 2.5, 5, 5); }
+    }
+
+    // open orders strip
+    ctx.textAlign = 'left'; ctx.font = '9px IBM Plex Mono'; ctx.fillStyle = '#9FAEBD';
+    ctx.fillText('orders', OX + 4, OY + 12);
+    const show = Math.min(orders.length, 12);
+    for (let i = 0; i < show; i++) { ctx.fillStyle = '#EBA94A'; ctx.fillRect(OX + 46 + i * 9, OY + 5, 6, 8); }
+    if (orders.length > show) { ctx.fillStyle = '#9FAEBD'; ctx.fillText('+' + (orders.length - show), OX + 50 + show * 9, OY + 12); }
+
+    ctx.textAlign = 'right'; ctx.fillStyle = '#5E6E7E';
+    ctx.fillText('A* paths · nearest-neighbour tours', OX + COLS * CELL - 4, OY + ROWS * CELL - 5);
+    if (banner && now < banner.until) { ctx.fillStyle = '#6FCF97'; ctx.fillText(banner.text, OX + COLS * CELL - 4, OY + 12); }
   }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
-    ctx.moveTo(x+r, y);
-    ctx.lineTo(x+w-r, y);
-    ctx.quadraticCurveTo(x+w, y, x+w, y+r);
-    ctx.lineTo(x+w, y+h-r);
-    ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
-    ctx.lineTo(x+r, y+h);
-    ctx.quadraticCurveTo(x, y+h, x, y+h-r);
-    ctx.lineTo(x, y+r);
-    ctx.quadraticCurveTo(x, y, x+r, y);
-    ctx.closePath();
-  }
-  function arrow(ctx, x1, y1, x2, y2) {
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    const ang = Math.atan2(y2-y1, x2-x1);
-    ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - 6*Math.cos(ang - 0.4), y2 - 6*Math.sin(ang - 0.4));
-    ctx.lineTo(x2 - 6*Math.cos(ang + 0.4), y2 - 6*Math.sin(ang + 0.4));
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(235,169,74,0.55)';
-    ctx.fill();
+    ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
   }
 
+  rateSlider.addEventListener('input', () => { orderRate = parseFloat(rateSlider.value); rateVal.textContent = orderRate.toFixed(1) + '/s'; });
+  workerSlider.addEventListener('input', () => { robotCount = parseInt(workerSlider.value, 10); workerVal.textContent = robotCount; rebuildRobots(); });
+  let resizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { orders = []; robots = []; buildFloor(); if (reduceMotion) draw(performance.now()); }, 150); });
+
+  buildFloor();
   let raf;
-  if (!reduceMotion) {
-    raf = requestAnimationFrame(tick);
-  } else {
-    // static render
-    draw();
-  }
+  if (!reduceMotion) raf = requestAnimationFrame(tick);
+  else draw(performance.now());
 
   // pause when offscreen to save CPU
   const heroIo = new IntersectionObserver((entries) => {
