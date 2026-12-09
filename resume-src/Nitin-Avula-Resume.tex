@@ -1,0 +1,84 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\titleformat{\section}{\bfseries\scshape\raggedright}{}{0em}{}[\vspace{-6pt}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=1pt,itemsep=0pt,parsep=0pt,partopsep=0pt}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{#2}\\
+  \textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
+\newcommand{\entryshort}[2]{\textbf{#1}\hfill\textbf{#2}\par}
+\newcommand{\proj}[2]{\vspace{2pt}\textbf{#1} --- \textit{#2}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Nitin Avula}\\[2pt]
+  \small +1 (352) 219-4654 $|$ \href{mailto:nitina2505@gmail.com}{nitina2505@gmail.com} $|$
+  \href{https://linkedin.com/in/nitin-a-312980333}{linkedin.com/in/nitin-a-312980333} $|$
+  \href{https://github.com/Nitin172503}{github.com/Nitin172503} $|$
+  \href{https://nitin172503.github.io/nitin-portfolio}{nitin172503.github.io/nitin-portfolio}
+\end{center}
+\vspace{-6pt}
+
+\section{Education}
+\entry{University of Florida}{Aug 2024 -- May 2026}{M.S. Computer \& Information Science \& Engineering \quad GPA: 3.7/4.0}{Gainesville, FL}
+\entry{VIT-AP University}{Aug 2020 -- May 2024}{B.Tech, Computer Science \& Business Systems}{}
+\vspace{-2pt}
+\indent Software engineer building distributed systems, AI-powered backends, and production APIs; comfortable at the seam between backend systems and ML. I measure first, change one thing, measure again. Available immediately, open to relocation.
+
+\section{Technical Skills}
+\textbf{Languages:} Go, Python, Java, TypeScript/JavaScript, C++, SQL\\
+\textbf{Backend \& APIs:} FastAPI, Spring Boot, Flask, Node.js/Express, microservices, event-driven architecture, Kafka, REST, \mbox{WebSockets}\\
+\textbf{AI \& ML:} LLM APIs (Anthropic, OpenAI, Gemini/Ollama), LLM agents \& tool calling, Playwright, RAG, structured outputs, forecasting, Random Forest, Gradient Boosting, Pandas/NumPy\\
+\textbf{Data:} PostgreSQL, MySQL, MongoDB, SQLAlchemy/Alembic, query optimization, index tuning, execution-plan analysis\\
+\textbf{Cloud \& DevOps:} AWS (EC2, CloudWatch), Docker, Kubernetes, Prometheus, Grafana, Jenkins, GitHub Actions, CI/CD
+
+\section{Experience}
+\entry{Iconize Technologies}{Oct 2023 -- Jun 2024}{Software Engineer Intern}{Gainesville, FL}
+\begin{itemize}
+  \item Built backend microservices for a genomic analytics platform with modular RESTful APIs, improving researcher query turnaround by 30\%.
+  \item Optimized PostgreSQL via index tuning, execution-plan analysis, and connection pooling, cutting average API response latency by 40\%.
+  \item Architected resilient workflow orchestration with validation, retry handling, and fault isolation, lowering pipeline failure rates by 25\%.
+  \item Automated containerized deployments with Jenkins, rolling updates, and health monitoring, cutting deploy time from 20 to 6 minutes.
+\end{itemize}
+\vspace{2pt}
+\entry{SmartInternz}{May 2023 -- Jul 2023}{Data Science Intern}{}
+\begin{itemize}
+  \item Delivered a production traffic-prediction system with ensemble learning (Random Forest + Gradient Boosting) reaching 92\% accuracy.
+  \item Deployed a low-latency inference service handling concurrent requests with memory-aware batching, sustaining P95 under 200ms.
+  \item Built scalable data-preprocessing pipelines in SQL and Python to clean, transform, and validate high-volume datasets.
+  \item Established real-time observability with AWS CloudWatch metrics, logs, and alarms, lowering anomaly detection time by 35\%.
+\end{itemize}
+
+\section{Projects}
+\proj{Warehouse Inventory \& Fulfillment System}{Python, FastAPI, PostgreSQL, React, TypeScript, WebSockets, Docker}
+\begin{itemize}
+  \item Full-stack WMS with role-based auth, robot picking (A* tours), and a fulfillment agent that routes each order to the cheapest site, splits, or backorders, re-planning when a site goes offline or stock arrives.
+  \item Append-only stock ledger updated in the same transaction as on-hand stock, with row locks so no two orders promise the same units; nightly ridge-regression forecasts draft purchase orders at a 95\% service level. 112 tests in CI.
+\end{itemize}
+\proj{Computer-Use Automation System}{Python, Playwright, LLM agents (Anthropic, Gemini), Pydantic}
+\begin{itemize}
+  \item LLM agent discovers a multi-step web workflow via tool calls and records it as a typed, versioned capability that replays deterministically with no LLM, using ranked locator fallback chains and checkpoints.
+  \item One safety policy (allowlists, derived risk levels) guards discovery and replay; irreversible steps escalate to a human on the same live browser session.
+\end{itemize}
+\proj{Distributed Task Queue}{Go, Redis, Prometheus, Grafana, Docker, Lua}
+\begin{itemize}
+  \item Priority queue with a pluggable broker (in-memory or Redis) and worker pool; crash-safe atomic Lua dequeue plus a visibility-timeout reaper for dead workers. Prometheus/Grafana observability, backpressure, and a dead-letter path.
+\end{itemize}
+\proj{AI Software Engineering Copilot}{Go, React, TypeScript, LLM APIs, Docker, Ollama/Gemini}
+\begin{itemize}
+  \item LLM-backed review of an uploaded repo (architecture, bugs, refactors, unit tests) with bounded context-window management, zip-slip-hardened ingest, and defensively parsed JSON output; swappable Ollama/Gemini backends.
+\end{itemize}
+
+\end{document}
