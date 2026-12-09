@@ -178,7 +178,7 @@
   /* STACK — interactive */
   .stack-meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:18px;}
   .stack-meta b{color:var(--accent);}
-  .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);}
+  .stack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);}
   .stack-col{padding:24px 22px;border-right:1px solid var(--line);}
   .stack-col:last-child{border-right:none;}
   .stack-col h4{font-family:var(--mono);font-size:11.5px;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid var(--line);}
@@ -256,8 +256,8 @@
     .metrics-grid{grid-template-columns:repeat(2,1fr);}
     .proj-body-inner{grid-template-columns:1fr;}
     .stack-grid{grid-template-columns:repeat(2,1fr);}
-    .stack-col:nth-child(2){border-right:none;}
-    .stack-col:nth-child(1),.stack-col:nth-child(2){border-bottom:1px solid var(--line);}
+    .stack-col:nth-child(even){border-right:none;}
+    .stack-col:not(:last-child){border-bottom:1px solid var(--line);}
     .job{grid-template-columns:1fr;gap:14px;}
     .edu, .about-grid{grid-template-columns:1fr;gap:18px;}
     .story-cols{grid-template-columns:1fr;gap:14px;}
@@ -384,7 +384,7 @@
       <div class="edu reveal">
         <div class="edu-item">
           <div class="deg">M.S., Computer &amp; Information Science &amp; Engineering</div>
-          <div class="sch">University of Florida · Gainesville, FL</div>
+          <div class="sch">University of Florida · Gainesville, FL · GPA 3.7/4.0</div>
           <div class="yr">Aug 2024 — May 2026</div>
         </div>
         <div class="edu-item">
@@ -412,7 +412,6 @@
           <li>Built backend <b>microservices</b> for a genomic analytics platform with modular RESTful APIs, improving researcher query turnaround <span class="chip">30% faster</span></li>
           <li>Optimized <b>PostgreSQL</b> via index tuning, execution-plan analysis, and connection pooling, cutting average response latency <span class="chip">40% lower</span></li>
           <li>Architected resilient workflow orchestration with validation, retry handling, and fault isolation, lowering pipeline failure rates <span class="chip">25% fewer</span></li>
-          <li>Performed root-cause analysis and production debugging, and authored API/architecture documentation that accelerated onboarding</li>
           <li>Automated containerized deploys with <b>Jenkins</b>, rolling updates, and health monitoring, cutting deploy time from <span class="chip">20 → 6 min</span></li>
         </ul>
       </div>
@@ -829,16 +828,26 @@
             <li class="stack-item" tabindex="0" data-tip="Backend services on Node.js with structured logging and rate limiting.">Node.js / Express<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Producer-consumer streaming in the Microservice Transaction System project.">Kafka<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Genomic analytics platform at Iconize — modular services with retry handling and fault isolation.">Microservices<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Live updates in the Warehouse WMS: events pushed over a WebSocket only after each database commit.">WebSockets &amp; event-driven<span class="hint">↘</span></li>
           </ul>
         </div>
         <div class="stack-col">
           <h4>AI &amp; ML</h4>
           <ul>
-            <li class="stack-item" tabindex="0" data-tip="Provider-agnostic LLM interfaces: Anthropic + Gemini in the computer-use agent, Ollama + Gemini in the AI SWE Copilot.">LLM APIs (Anthropic / Gemini / Ollama)<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Bounded context-window management for arbitrarily large repos; structured JSON output with defensive parsing.">Context / structured output<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Provider-agnostic LLM interfaces: Anthropic + Gemini in the computer-use agent, Ollama + Gemini in the AI SWE Copilot.">LLM APIs (Anthropic / OpenAI / Gemini / Ollama)<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="RAG pipelines, bounded context-window management for large repos, and structured JSON output with defensive parsing.">RAG &amp; structured outputs<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Traffic prediction at SmartInternz (92% accuracy); nightly ridge-regression demand forecasting in the Warehouse WMS.">Forecasting &amp; ensembles<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Preprocessing pipelines for high-volume datasets.">Pandas &amp; NumPy<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Computer-use system: LLM discovers a web workflow, then it replays deterministically with no model, guarded by a safety policy and human handoff.">Agents &amp; computer use<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Computer-use system: LLM discovers a web workflow, then it replays deterministically with no model, guarded by a safety policy and human handoff.">LLM agents, tool calling &amp; Playwright<span class="hint">↘</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h4>Data</h4>
+          <ul>
+            <li class="stack-item" tabindex="0" data-tip="Iconize genomic platform (index tuning, pooling: 40% lower latency); Warehouse WMS ledger with row locks; Outfit AI.">PostgreSQL<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Relational and document stores for transactional and app workloads.">MySQL &amp; MongoDB<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="ORM models and versioned schema migrations in the Warehouse WMS and Outfit AI.">SQLAlchemy / Alembic<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Execution-plan analysis and index tuning that cut average API latency 40% at Iconize.">Query optimization<span class="hint">↘</span></li>
           </ul>
         </div>
         <div class="stack-col">
