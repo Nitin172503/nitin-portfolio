@@ -62,16 +62,16 @@
 \end{itemize}
 
 \section{Projects}
+\proj{CineView --- Movie Ticketing \href{https://scratch-2026-12-11-0bb1d0.vercel.app}{\underline{\small live}}}{Next.js, TypeScript, Three.js, Neon Postgres, Drizzle ORM, Vercel}
+\begin{itemize}
+  \item 3D seat picker that renders the real view of the screen from your exact seat with a Three.js camera at that seat's eye height, giving true keystone skew for off-center seats and 2D/3D/IMAX screen geometry.
+  \item Live 5-minute seat holds so two buyers see each other's picks; a (showtime, seat) primary key makes double-booking impossible. Surge/early-bird pricing, loyalty tiers, referrals, waitlist emails, QR wallet tickets, admin analytics.
+\end{itemize}
 \proj{Warehouse Inventory \& Fulfillment System \href{https://warehouse-wms-yh3k.onrender.com}{\underline{\small live}}}{Python, FastAPI, PostgreSQL, React, TypeScript, WebSockets, Docker}
 \begin{itemize}
   \item Live full-stack WMS: an agent routes each order to the cheapest site (distance $\times$ rate + robot backlog), splits, or backorders, re-planning when a site goes offline; robots plan A* pick tours; shelf cameras feed counts.
   \item Append-only stock ledger updated in one transaction with on-hand stock under row locks, so no two orders promise the same units; lot/expiry tracking with FEFO picking, blind cycle counts with approvals, receiving/returns, shrink reports.
   \item Nightly ridge-regression forecasts draft purchase orders at a 95\% service level; four roles enforced server-side, one-time invite links, sign-out everywhere; installable PWA. 149 tests in CI on PostgreSQL 16.
-\end{itemize}
-\proj{CineView --- Movie Ticketing \href{https://scratch-2026-12-11-0bb1d0.vercel.app}{\underline{\small live}}}{Next.js, TypeScript, Three.js, Neon Postgres, Drizzle ORM, Vercel}
-\begin{itemize}
-  \item 3D seat picker that renders the real view of the screen from your exact seat with a Three.js camera at that seat's eye height, giving true keystone skew for off-center seats and 2D/3D/IMAX screen geometry.
-  \item Live 5-minute seat holds so two buyers see each other's picks; a (showtime, seat) primary key makes double-booking impossible. Surge/early-bird pricing, loyalty tiers, referrals, waitlist emails, QR wallet tickets, admin analytics.
 \end{itemize}
 \proj{Computer-Use Automation System}{Python, Playwright, LLM agents (Anthropic, Gemini), Pydantic}
 \begin{itemize}
