@@ -459,8 +459,9 @@
             <div class="proj-body-inner">
               <div class="proj-detail">
                 <p>A full-stack warehouse management system: <b>robots pick items</b>, <b>shelf cameras check stock</b>, <b>ML forecasts demand</b>, and <b>agents route and reroute orders</b>. People sign in with roles (viewer, operator, manager, admin) enforced on the server, and work on persistent data in PostgreSQL while the React UI updates live over WebSockets. The floor at the top of this page is a small model of it: robots planning A* pick tours and bins restocking from purchase orders.</p>
-                <p><b>Stock integrity first.</b> Every unit is explained by an append-only movement ledger that changes in the same transaction as on-hand stock; reservations take row locks (<code>SELECT … FOR UPDATE</code>) so two orders can never promise the same units, and a test asserts the ledger always sums to the shelf. Counts use optimistic checks to refuse lost updates, and a short count releases the newest promises and re-plans those orders at once.</p>
-                <p><b>The agents.</b> A fulfillment agent routes each order to the cheapest site that can ship it (distance × rate + robot backlog), splits greedily, or backorders — and re-plans when a site goes offline or stock arrives. Robots plan nearest-neighbour tours with <b>A*</b>. A nightly <b>ridge-regression forecaster</b> (trend, weekday and lag features) drafts purchase orders at a 95% service level for managers to approve. 112 tests run in CI against PostgreSQL 16; deploys to Render + Neon via Docker.</p>
+                <p><b>Stock integrity first.</b> Every unit is explained by an append-only movement ledger that changes in the same transaction as on-hand stock; reservations take row locks (<code>SELECT … FOR UPDATE</code>) so two orders can never promise the same units, and a test asserts the ledger always sums to the shelf. Counts refuse lost updates, and a short count releases the newest promises and re-plans those orders at once. <b>Lots and expiry dates</b> are tracked per bin with <b>FEFO picking</b> (first-expiring first-out), expiry alerts and expired write-offs.</p>
+                <p><b>Real warehouse workflows.</b> Daily <b>blind cycle counts</b> prioritise fast movers, stale bins and bins where a camera or robot disagreed; a differing first count is recounted, and large differences wait for a manager. Whole-aisle counts, receiving (including partial deliveries) and returns, a <b>shrink report</b> by reason, site and product, bin capacity with spill-over, and full backups as ZIP or Excel. Shelf cameras only change stock after the same confident count is seen twice.</p>
+                <p><b>The agents.</b> A fulfillment agent routes each order to the cheapest site that can ship it (distance × rate + robot backlog), splits greedily, or backorders — and re-plans when a site goes offline or stock arrives. Robots plan nearest-neighbour tours with <b>A*</b>. A nightly <b>ridge-regression forecaster</b> (trend, weekday and lag features) drafts purchase orders at a 95% service level for managers to approve. Four roles enforced on the server, one-time invite and reset links (only hashes stored), sign-out everywhere, security headers, and an installable app. 149 tests run in CI against PostgreSQL 16; deploys to Render + Neon via Docker.</p>
                 <div class="proj-tags"><span class="tag hl">Python</span><span class="tag hl">FastAPI</span><span class="tag hl">PostgreSQL</span><span class="tag hl">React</span><span class="tag">TypeScript</span><span class="tag">WebSockets</span><span class="tag">SQLAlchemy / Alembic</span><span class="tag">Docker</span></div>
                 <a class="proj-repo" href="https://github.com/Nitin172503/warehouse-fulfillment" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
@@ -503,12 +504,77 @@
         </article>
 
         <!-- PROJECT 2 -->
-        <article class="proj reveal" data-tech="python llm playwright agents">
+        <article class="proj reveal" data-tech="nextjs typescript threejs postgresql">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
             <div class="proj-pnum">P02</div>
             <div>
+              <div class="proj-title">CineView — Movie Ticketing
+                <span class="proj-updated"><span class="pulse-dot"></span>new · live</span>
+              </div>
+              <div class="proj-tagline">See the real view from your seat before you buy · Three.js 3D seat picker · live seat holds · Next.js + Neon Postgres on Vercel</div>
+            </div>
+            <div class="proj-toggle">expand
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-body-inner">
+              <div class="proj-detail">
+                <p>A full movie-ticketing app whose headline feature is a <b>live preview of the screen from your exact seat</b>. A real Three.js perspective camera sits at that seat's eye height — stadium risers lift each row — and points at the screen, so off-center seats get genuine keystone skew and front rows get genuine upward tilt. 2D, 3D and IMAX each have their own screen geometry, and rows near the AC vents are flagged.</p>
+                <p><b>No double-booking, no surprises.</b> Selecting a seat places a <b>5-minute hold</b> tied to a cookie, so two people picking the same seat see each other's pick instead of finding out at checkout (a conflict returns 409 with the seats taken). Booked seats are keyed by <code>(showtime, seat)</code>, so a second booking of the same seat fails at the database instead of racing.</p>
+                <p><b>Everything around the seat.</b> Dynamic pricing (early-bird −10% a week out, +10% surge above 85% occupancy, never both), concessions and promo codes, <b>Bronze/Silver/Gold loyalty</b> on lifetime points, referrals, gift tickets, QR wallet tickets, waitlist and reminder emails via Resend, watchlist, trailers, reviews, recommendations, and an admin dashboard with revenue and occupancy charts. Installable as a PWA.</p>
+                <div class="proj-tags"><span class="tag hl">Next.js</span><span class="tag hl">TypeScript</span><span class="tag hl">Three.js</span><span class="tag">React Three Fiber</span><span class="tag">Neon Postgres</span><span class="tag">Drizzle ORM</span><span class="tag">Tailwind</span><span class="tag">Vercel</span></div>
+                <a class="proj-repo" href="https://github.com/Nitin172503/cineview" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
+                  View on GitHub ↗
+                </a>
+                <a class="proj-repo" style="margin-left:8px" href="https://scratch-2026-12-11-0bb1d0.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+              </div>
+              <div class="proj-diagram">
+                <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="arr7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EBA94A"/></marker>
+                  </defs>
+                  <polygon points="70,16 290,16 300,52 60,52" fill="rgba(235,169,74,0.10)" stroke="#EBA94A"/>
+                  <text x="180" y="38" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">screen · 2D / 3D / IMAX</text>
+                  <g fill="#1A2632" stroke="#33475A">
+                    <rect x="92" y="72" width="14" height="10" rx="2"/><rect x="110" y="72" width="14" height="10" rx="2"/><rect x="128" y="72" width="14" height="10" rx="2"/><rect x="164" y="72" width="14" height="10" rx="2"/><rect x="182" y="72" width="14" height="10" rx="2"/><rect x="218" y="72" width="14" height="10" rx="2"/><rect x="236" y="72" width="14" height="10" rx="2"/><rect x="254" y="72" width="14" height="10" rx="2"/>
+                    <rect x="92" y="90" width="14" height="10" rx="2"/><rect x="110" y="90" width="14" height="10" rx="2"/><rect x="146" y="90" width="14" height="10" rx="2"/><rect x="164" y="90" width="14" height="10" rx="2"/><rect x="182" y="90" width="14" height="10" rx="2"/><rect x="200" y="90" width="14" height="10" rx="2"/><rect x="236" y="90" width="14" height="10" rx="2"/><rect x="254" y="90" width="14" height="10" rx="2"/>
+                    <rect x="92" y="108" width="14" height="10" rx="2"/><rect x="110" y="108" width="14" height="10" rx="2"/><rect x="128" y="108" width="14" height="10" rx="2"/><rect x="146" y="108" width="14" height="10" rx="2"/><rect x="182" y="108" width="14" height="10" rx="2"/><rect x="200" y="108" width="14" height="10" rx="2"/><rect x="218" y="108" width="14" height="10" rx="2"/><rect x="254" y="108" width="14" height="10" rx="2"/>
+                  </g>
+                  <rect x="128" y="90" width="14" height="10" rx="2" fill="#D96D6D" opacity="0.7"/>
+                  <rect x="218" y="90" width="14" height="10" rx="2" fill="#D96D6D" opacity="0.7"/>
+                  <rect x="236" y="108" width="14" height="10" rx="2" fill="#EBA94A"/>
+                  <rect x="146" y="72" width="14" height="10" rx="2" fill="none" stroke="#6FCF97" stroke-dasharray="2,2"/>
+                  <line x1="243" y1="106" x2="190" y2="54" stroke="#EBA94A" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr7a)"/>
+                  <text x="262" y="132" font-family="IBM Plex Mono" font-size="9" fill="#EBA94A">your seat</text>
+                  <text x="60" y="132" font-family="IBM Plex Mono" font-size="9" fill="#D96D6D">booked</text>
+                  <text x="128" y="132" font-family="IBM Plex Mono" font-size="9" fill="#6FCF97">held 5 min</text>
+                  <rect x="12" y="150" width="108" height="40" rx="5" fill="#1A2632" stroke="#33475A"/>
+                  <text x="66" y="167" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">Next.js</text>
+                  <text x="66" y="181" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">app router · PWA</text>
+                  <rect x="126" y="150" width="108" height="40" rx="5" fill="rgba(235,169,74,0.06)" stroke="#EBA94A"/>
+                  <text x="180" y="167" font-family="IBM Plex Mono" font-size="10" fill="#EBA94A" text-anchor="middle">hold API</text>
+                  <text x="180" y="181" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">409 on conflict</text>
+                  <rect x="240" y="150" width="108" height="40" rx="5" fill="#151F2A" stroke="#33475A"/>
+                  <text x="294" y="167" font-family="IBM Plex Mono" font-size="10" fill="#E9EEF3" text-anchor="middle">Neon Postgres</text>
+                  <text x="294" y="181" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">PK (showtime, seat)</text>
+                  <line x1="120" y1="170" x2="124" y2="170" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr7a)"/>
+                  <line x1="234" y1="170" x2="238" y2="170" stroke="#EBA94A" stroke-width="1.4" marker-end="url(#arr7a)"/>
+                  <text x="180" y="214" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">surge / early-bird pricing · loyalty tiers · waitlist emails</text>
+                  <text x="180" y="228" font-family="IBM Plex Mono" font-size="9" fill="#9FAEBD" text-anchor="middle">QR wallet tickets · admin analytics</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="proj reveal" data-tech="python llm playwright agents">
+          <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="proj-pnum">P03</div>
+            <div>
               <div class="proj-title">Computer-Use Automation System
-                <span class="proj-updated"><span class="pulse-dot"></span>new</span>
               </div>
               <div class="proj-tagline">LLM agent discovers a web workflow once · replays it deterministically with no LLM · safety guardrails + human handoff</div>
             </div>
@@ -558,10 +624,10 @@
           </div>
         </article>
 
-        <!-- PROJECT 3 -->
+        <!-- PROJECT 4 -->
         <article class="proj reveal" data-tech="go redis prometheus docker">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P03</div>
+            <div class="proj-pnum">P04</div>
             <div>
               <div class="proj-title">Distributed Task Queue</div>
               <div class="proj-tagline">Go · pluggable broker (memory/Redis) · Prometheus + Grafana · crash-safe with visibility-timeout reaper</div>
@@ -614,10 +680,10 @@
           </div>
         </article>
 
-        <!-- PROJECT 4 -->
+        <!-- PROJECT 5 -->
         <article class="proj reveal" data-tech="go react typescript llm docker">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P04</div>
+            <div class="proj-pnum">P05</div>
             <div>
               <div class="proj-title">AI Software Engineering Copilot</div>
               <div class="proj-tagline">Upload a repo, get architecture review, bug detection &amp; refactor suggestions · Go + React · pluggable LLM backend</div>
@@ -679,15 +745,14 @@
         </article>
 
 
-        <!-- PROJECT 5 -->
+        <!-- PROJECT 6 -->
         <article class="proj reveal" data-tech="python fastapi postgresql react typescript">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P05</div>
+            <div class="proj-pnum">P06</div>
             <div>
               <div class="proj-title">Outfit AI
-                <span class="proj-updated"><span class="pulse-dot"></span>new</span>
               </div>
-              <div class="proj-tagline">Wardrobe photos → outfit suggestions · from-scratch color-theory engine · FastAPI + PostgreSQL + React · live demo</div>
+              <div class="proj-tagline">Wardrobe photos → occasion-aware outfits · from-scratch color-theory engine · FastAPI + PostgreSQL + React · live demo</div>
             </div>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -696,15 +761,15 @@
           <div class="proj-body">
             <div class="proj-body-inner">
               <div class="proj-detail">
-                <p>Upload photos of clothes (one image or a ZIP of many), get outfit suggestions, and save the ones you like into named libraries. <b>No external AI service</b> — dominant colors are pulled straight from the pixels with Pillow's median-cut quantizer.</p>
+                <p>Upload photos of clothes (several at once, drag and drop, or a ZIP), get <b>occasion-aware</b> outfit suggestions (casual, work, formal, evening) — optionally built around one garment, with tips on what your wardrobe is missing — and save the ones you like into named libraries. <b>No external AI service</b> — dominant colors are pulled straight from the pixels with Pillow's median-cut quantizer.</p>
                 <p>A <b>from-scratch color-theory engine</b> classifies any set of colors as monochromatic, analogous, complementary, split-complementary or triadic. The suggestion generator pairs one item per category and ranks every combination by that score — fully deterministic, and the same engine powers the browsable Color Book, so the two always agree.</p>
-                <p>FastAPI + SQLAlchemy + Alembic on PostgreSQL with JWT auth; React + TypeScript (Vite) front end; deployed on Railway with a one-click demo account.</p>
+                <p>FastAPI + SQLAlchemy + Alembic on PostgreSQL with JWT auth; React + TypeScript (Vite) front end; deployed on Vercel + Neon with a one-click, read-only demo account.</p>
                 <div class="proj-tags"><span class="tag hl">Python</span><span class="tag hl">FastAPI</span><span class="tag hl">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Pillow</span><span class="tag">JWT</span></div>
                 <a class="proj-repo" href="https://github.com/Nitin172503/ai-outfit-suggestion" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
                   View on GitHub ↗
                 </a>
-                <a class="proj-repo" style="margin-left:8px" href="https://frontend-production-ac37.up.railway.app" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="proj-repo" style="margin-left:8px" href="https://outfit-ai-topaz.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
               </div>
               <div class="proj-diagram">
                 <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
@@ -738,10 +803,10 @@
           </div>
         </article>
 
-        <!-- PROJECT 6 -->
+        <!-- PROJECT 7 -->
         <article class="proj reveal" data-tech="java spring kafka">
           <div class="proj-head" tabindex="0" role="button" aria-expanded="false">
-            <div class="proj-pnum">P06</div>
+            <div class="proj-pnum">P07</div>
             <div>
               <div class="proj-title">Microservice Transaction System</div>
               <div class="proj-tagline">Async event streaming · Spring Boot + Kafka · 50 events/sec sustained</div>
@@ -816,7 +881,7 @@
             <li class="stack-item" tabindex="0" data-tip="Distributed Task Queue and AI SWE Copilot backends — goroutines, channels, atomic primitives, Lua-scripted Redis dequeue.">Go<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Warehouse WMS and Outfit AI backends (FastAPI), the computer-use agent (Playwright), plus inference and data pipelines at SmartInternz.">Python<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Microservice Transaction System on Spring Boot + Kafka.">Java<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="React + TypeScript front ends for the Warehouse WMS (live WebSocket updates), Outfit AI, and the AI SWE Copilot.">TypeScript / JavaScript<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="React + TypeScript front ends for the Warehouse WMS (live WebSocket updates), CineView (Next.js), Outfit AI, and the AI SWE Copilot.">TypeScript / JavaScript<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Coursework in systems programming.">C++<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="PostgreSQL tuning at Iconize, MySQL for transactional workloads, preprocessing pipelines at SmartInternz.">SQL<span class="hint">↘</span></li>
           </ul>
@@ -829,6 +894,8 @@
             <li class="stack-item" tabindex="0" data-tip="Backend services on Node.js with structured logging and rate limiting.">Node.js / Express<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Producer-consumer streaming in the Microservice Transaction System project.">Kafka<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Genomic analytics platform at Iconize — modular services with retry handling and fault isolation.">Microservices<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="CineView: App Router, server route handlers for seat holds and bookings, installable PWA, deployed on Vercel.">Next.js<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="CineView seat preview: a real perspective camera at each seat's eye height, via React Three Fiber.">Three.js<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Live updates in the Warehouse WMS: events pushed over a WebSocket only after each database commit.">WebSockets &amp; event-driven<span class="hint">↘</span></li>
           </ul>
         </div>
@@ -847,7 +914,7 @@
           <ul>
             <li class="stack-item" tabindex="0" data-tip="Iconize genomic platform (index tuning, pooling: 40% lower latency); Warehouse WMS ledger with row locks; Outfit AI.">PostgreSQL<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Relational and document stores for transactional and app workloads.">MySQL &amp; MongoDB<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="ORM models and versioned schema migrations in the Warehouse WMS and Outfit AI.">SQLAlchemy / Alembic<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="SQLAlchemy + Alembic in the Warehouse WMS and Outfit AI; Drizzle ORM on Neon Postgres in CineView.">SQLAlchemy / Drizzle<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Execution-plan analysis and index tuning that cut average API latency 40% at Iconize.">Query optimization<span class="hint">↘</span></li>
           </ul>
         </div>
@@ -855,7 +922,7 @@
           <h4>Cloud &amp; DevOps</h4>
           <ul>
             <li class="stack-item" tabindex="0" data-tip="EC2 + CloudWatch dashboards and alarms — 35% faster anomaly detection at SmartInternz.">AWS (EC2, CloudWatch)<span class="hint">↘</span></li>
-            <li class="stack-item" tabindex="0" data-tip="Containerized every service I shipped; docker-compose for the observability stack; Warehouse WMS deploys as a Docker image to Render.">Docker<span class="hint">↘</span></li>
+            <li class="stack-item" tabindex="0" data-tip="Containerized every service I shipped; docker-compose for the observability stack; Warehouse WMS deploys as a Docker image to Render; CineView and Outfit AI run on Vercel + Neon.">Docker<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Rolling updates and readiness checks; cut deploy time from 20 to 6 minutes at Iconize.">Kubernetes<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Metrics, alert rules, and Grafana dashboards auto-provisioned for the Task Queue project.">Prometheus / Grafana<span class="hint">↘</span></li>
             <li class="stack-item" tabindex="0" data-tip="Jenkins pipelines with rolling updates and health monitoring; GitHub Actions CI for the Go task queue.">Jenkins / GitHub Actions<span class="hint">↘</span></li>
