@@ -153,6 +153,11 @@
   .proj-pnum{font-family:var(--mono);font-size:13px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;width:42px;height:42px;display:grid;place-items:center;font-weight:500;}
   .proj-title{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-0.01em;}
   .proj-tagline{color:var(--text-dim);font-size:14px;margin-top:3px;}
+  .proj-actions{display:flex;align-items:center;gap:16px;}
+  .proj-live{font-family:var(--mono);font-size:11.5px;letter-spacing:0.06em;color:var(--accent);text-decoration:none;border:1px solid var(--accent-line);background:var(--accent-soft);padding:6px 11px;border-radius:6px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .2s,color .2s;}
+  .proj-live:hover{background:var(--accent);color:var(--bg);}
+  .proj-live .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(95,185,142,0.18);}
+  .proj-live.code{color:var(--text-dim);border-color:var(--line-bright);background:transparent;}
   .proj-toggle{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:8px;letter-spacing:0.1em;text-transform:uppercase;}
   .proj-toggle svg{width:14px;height:14px;transition:transform .3s;}
   .proj.open .proj-toggle svg{transform:rotate(180deg);}
@@ -275,7 +280,8 @@
     .stack-col{border-right:none;border-bottom:1px solid var(--line);}
     .stack-col:last-child{border-bottom:none;}
     .proj-head{grid-template-columns:38px 1fr;gap:13px;padding:16px 16px;}
-    .proj-toggle{grid-column:1/-1;justify-content:flex-end;font-size:10.5px;}
+    .proj-actions{grid-column:1/-1;justify-content:space-between;}
+    .proj-toggle{justify-content:flex-end;font-size:10.5px;}
     .proj-body-inner{padding:8px 16px 20px;}
   }
   @media(prefers-reduced-motion:reduce){
@@ -458,8 +464,11 @@
               </div>
               <div class="proj-tagline">See the real view from your seat before you buy · Three.js 3D seat picker · live seat holds · Next.js + Neon Postgres on Vercel</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="https://scratch-2026-12-11-0bb1d0.vercel.app" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Live app ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -524,8 +533,11 @@
               </div>
               <div class="proj-tagline">Full-stack WMS · FastAPI + PostgreSQL + React · robot picking, demand forecasting &amp; order-routing agents · live over WebSockets</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="https://warehouse-wms-yh3k.onrender.com" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Live app ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -585,8 +597,11 @@
               </div>
               <div class="proj-tagline">LLM agent discovers a web workflow once · replays it deterministically with no LLM · safety guardrails + human handoff</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="demos/computer-use.html" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Watch a run ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -639,8 +654,11 @@
               <div class="proj-title">Distributed Task Queue</div>
               <div class="proj-tagline">Go · pluggable broker (memory/Redis) · Prometheus + Grafana · crash-safe with visibility-timeout reaper</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="demos/task-queue.html" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Live demo ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -695,8 +713,11 @@
               <div class="proj-title">AI Software Engineering Copilot</div>
               <div class="proj-tagline">Upload a repo, get architecture review, bug detection &amp; refactor suggestions · Go + React · pluggable LLM backend</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live code" href="https://github.com/Nitin172503/ai-swe-copilot" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">Code ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -761,8 +782,11 @@
               </div>
               <div class="proj-tagline">Wardrobe photos → occasion-aware outfits · from-scratch color-theory engine · FastAPI + PostgreSQL + React · live demo</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="https://outfit-ai-topaz.vercel.app" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Live app ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
@@ -818,8 +842,11 @@
               <div class="proj-title">Microservice Transaction System</div>
               <div class="proj-tagline">Async event streaming · Spring Boot + Kafka · 50 events/sec sustained</div>
             </div>
+            <div class="proj-actions">
+              <a class="proj-live" href="demos/kafka-transactions.html" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="dot"></span>Live demo ↗</a>
             <div class="proj-toggle">expand
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
             </div>
           </div>
           <div class="proj-body">
