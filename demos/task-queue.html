@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributed Task Queue — interactive demo · Nitin Avula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E141B; --bg-2:#111922; --surface:#151F2A; --surface-2:#1A2632;
+    --line:#243140; --line-bright:#33475A;
+    --text:#E9EEF3; --text-dim:#9FAEBD; --muted:#6C7C8D;
+    --accent:#EBA94A; --accent-soft:rgba(235,169,74,0.12); --accent-line:rgba(235,169,74,0.40);
+    --ok:#5FB98E; --warn:#E0A03C; --fail:#D96D6D;
+    --display:"Space Grotesk", sans-serif;
+    --body:"IBM Plex Sans", sans-serif;
+    --mono:"IBM Plex Mono", monospace;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+  .wrap{width:100%;max-width:760px}
+  h1{font-family:var(--display);font-size:28px;margin-bottom:8px}
+  p.lead{color:var(--text-dim);line-height:1.6;margin-bottom:18px;font-size:15px}
+  p.lead b{color:var(--text)}
+  .back{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:18px}
+  .note{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6}
+  a.live{color:var(--text-dim);text-decoration:none}
+  .queue-stage{
+    border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(165deg, var(--surface) 0%, var(--bg-2) 100%);
+    overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.35);
+  }
+  .queue-head{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted);}
+  .queue-head .live{display:inline-flex;align-items:center;gap:8px;color:var(--text-dim);}
+  .queue-canvas-wrap{position:relative;background:var(--bg);}
+  #queueCanvas{display:block;width:100%;height:auto;}
+  .queue-controls{display:flex;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);flex-wrap:wrap;}
+  .queue-controls label{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:9px;flex:1;min-width:140px;}
+  .queue-controls input[type=range]{flex:1;-webkit-appearance:none;height:3px;background:var(--line-bright);border-radius:2px;outline:none;}
+  .queue-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg);}
+  .queue-controls input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg);}
+  .queue-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);}
+  .qstat{padding:11px 16px;border-right:1px solid var(--line);}
+  .qstat:last-child{border-right:none;}
+  .qstat .num{font-family:var(--display);font-weight:600;font-size:18px;color:var(--text);}
+  .qstat .num .u{color:var(--accent);font-size:0.7em;margin-left:2px;}
+  .qstat .lab{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative;}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.5;}100%{transform:scale(2.2);opacity:0;}}
+</style></head><body><div class="wrap">
+<a class="back" href="../#projects">← back to portfolio</a>
+<h1>Distributed Task Queue</h1>
+<p class="lead">A producer pushes tasks into a priority queue; a pool of workers dequeues and processes them. Drag <b>arrival rate</b> above what the workers can handle and watch the backlog grow, then add <b>workers</b> to drain it — the same backpressure trade-off the Go service exposes through its Prometheus metrics.</p>
+        <div class="queue-stage" aria-label="Live distributed task queue visualization">
+          <div class="queue-head">
+            <span>// distributed task queue · in-browser model</span>
+            <a class="live" href="https://github.com/Nitin172503/go-task-queue" target="_blank" rel="noopener">source ↗</a>
+          </div>
+          <div class="queue-canvas-wrap">
+            <canvas id="queueCanvas" width="520" height="280"></canvas>
+          </div>
+          <div class="queue-controls">
+            <label>arrival rate
+              <input type="range" id="rateSlider" min="0.3" max="3.5" step="0.1" value="1.4" aria-label="task arrival rate"/>
+              <span id="rateVal" style="color:var(--accent);min-width:38px;text-align:right;">1.4/s</span>
+            </label>
+            <label>workers
+              <input type="range" id="workerSlider" min="1" max="6" step="1" value="3" aria-label="number of workers"/>
+              <span id="workerVal" style="color:var(--accent);min-width:38px;text-align:right;">3</span>
+            </label>
+          </div>
+          <div class="queue-stats">
+            <div class="qstat"><div class="num" id="statProcessed">0</div><div class="lab">processed</div></div>
+            <div class="qstat"><div class="num" id="statQueue">0</div><div class="lab">in queue</div></div>
+            <div class="qstat"><div class="num" id="statThru">0<span class="u">/s</span></div><div class="lab">throughput</div></div>
+          </div>
+        </div>
+<p class="note">This page runs a small in-browser model of the system. The real service (Go, Redis, atomic Lua dequeue, visibility-timeout reaper, Prometheus + Grafana) runs with <code>docker compose up</code> — see the repo.</p>
+</div>
+<script>
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ===== LIVE TASK QUEUE ===== */
+  const canvas = document.getElementById('queueCanvas');
+  const ctx = canvas.getContext('2d');
+  // hi-DPI
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 280 * dpr;
+    canvas.style.height = '280px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const rateSlider = document.getElementById('rateSlider');
+  const workerSlider = document.getElementById('workerSlider');
+  const rateVal = document.getElementById('rateVal');
+  const workerVal = document.getElementById('workerVal');
+  const statProcessed = document.getElementById('statProcessed');
+  const statQueue = document.getElementById('statQueue');
+  const statThru = document.getElementById('statThru');
+
+  let arrivalRate = parseFloat(rateSlider.value);     // tasks/sec
+  let workerCount = parseInt(workerSlider.value, 10);
+  rateSlider.addEventListener('input', () => { arrivalRate = parseFloat(rateSlider.value); rateVal.textContent = arrivalRate.toFixed(1)+'/s'; });
+  workerSlider.addEventListener('input', () => { workerCount = parseInt(workerSlider.value, 10); workerVal.textContent = workerCount; rebuildWorkers(); });
+
+  // entities
+  let tasks = [];         // in-flight tasks (moving toward queue or being processed)
+  let queue = [];         // queued tasks
+  let workers = [];
+  let processed = 0;
+  let failed = 0;
+  let throughputBucket = []; // timestamps of last completions
+  let lastSpawn = 0;
+  let lastFrame = performance.now();
+
+  function rebuildWorkers() {
+    workers = [];
+    const W = canvas.getBoundingClientRect().width;
+    for (let i=0; i<workerCount; i++){
+      workers.push({
+        x: W - 60,
+        y: 50 + i * (180/Math.max(workerCount,1)),
+        busy: false,
+        task: null,
+        progress: 0,
+        duration: 0
+      });
+    }
+  }
+  rebuildWorkers();
+
+  // task colors
+  function taskColor() { return '#EBA94A'; }
+
+  function spawnTask(now) {
+    const W = canvas.getBoundingClientRect().width;
+    tasks.push({
+      id: Math.floor(Math.random()*1e6),
+      x: 16, y: 140 + (Math.random()*40 - 20),
+      tx: 150, ty: 140,         // target = queue
+      state: 'enroute',
+      bornAt: now
+    });
+  }
+
+  function tick(now) {
+    const dt = Math.min(now - lastFrame, 60) / 1000; // sec
+    lastFrame = now;
+    const W = canvas.getBoundingClientRect().width;
+
+    // spawn by arrival rate (Poisson-ish)
+    if (now - lastSpawn > 1000/arrivalRate) {
+      spawnTask(now);
+      lastSpawn = now;
+    }
+
+    // move tasks toward queue
+    for (const t of tasks) {
+      if (t.state === 'enroute') {
+        const dx = t.tx - t.x, dy = t.ty - t.y;
+        const d = Math.hypot(dx,dy);
+        const speed = 180;
+        if (d < 2) { t.state = 'queued'; queue.push(t); }
+        else { t.x += (dx/d) * speed * dt; t.y += (dy/d) * speed * dt; }
+      }
+    }
+    tasks = tasks.filter(t => t.state === 'enroute');
+
+    // assign queued tasks to free workers
+    for (const w of workers) {
+      if (!w.busy && queue.length > 0) {
+        const t = queue.shift();
+        w.busy = true;
+        w.task = t;
+        w.progress = 0;
+        // duration in seconds; some tasks "fail" and need retry (5% chance)
+        w.willFail = Math.random() < 0.05;
+        w.duration = 0.7 + Math.random() * 1.2;
+      }
+    }
+
+    // advance work
+    for (const w of workers) {
+      if (w.busy) {
+        w.progress += dt / w.duration;
+        if (w.progress >= 1) {
+          if (w.willFail) {
+            // retry: requeue
+            failed++;
+            queue.push({...w.task, retried:true, x: w.x, y: w.y, tx: 150, ty: 140, state:'enroute'});
+            tasks.push(queue.pop());
+          } else {
+            processed++;
+            throughputBucket.push(now);
+          }
+          w.busy = false;
+          w.task = null;
+          w.progress = 0;
+        }
+      }
+    }
+
+    // trim throughput window to last 3s
+    while (throughputBucket.length && now - throughputBucket[0] > 3000) throughputBucket.shift();
+    const thru = (throughputBucket.length / 3).toFixed(1);
+
+    // limit visual queue length on screen but show real count
+    statProcessed.textContent = processed;
+    statQueue.textContent = queue.length;
+    statThru.innerHTML = thru + '<span class="u">/s</span>';
+
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function draw() {
+    const rect = canvas.getBoundingClientRect();
+    const W = rect.width, H = 280;
+    ctx.clearRect(0,0,W,H);
+
+    // background grid (subtle)
+    ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+    ctx.lineWidth = 1;
+    for (let y=0; y<H; y+=20){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+    // producer
+    ctx.fillStyle = '#1A2632';
+    ctx.strokeStyle = '#33475A';
+    ctx.lineWidth = 1;
+    roundRect(ctx, 12, 122, 50, 36, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#9FAEBD';
+    ctx.font = '10px IBM Plex Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText('producer', 37, 144);
+
+    // queue box
+    const qx = 130, qy = 92, qw = 140, qh = 96;
+    ctx.fillStyle = '#151F2A';
+    ctx.strokeStyle = '#EBA94A';
+    roundRect(ctx, qx, qy, qw, qh, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#EBA94A';
+    ctx.font = '10px IBM Plex Mono';
+    ctx.fillText('queue', qx + qw/2, qy + 16);
+
+    // queue dots
+    const maxShow = 18;
+    const showN = Math.min(queue.length, maxShow);
+    for (let i=0; i<showN; i++){
+      const col = i % 6, row = Math.floor(i / 6);
+      const dx = qx + 14 + col * 19;
+      const dy = qy + 30 + row * 17;
+      ctx.beginPath();
+      ctx.arc(dx, dy, 5, 0, Math.PI*2);
+      ctx.fillStyle = '#EBA94A';
+      ctx.fill();
+    }
+    if (queue.length > maxShow) {
+      ctx.fillStyle = '#9FAEBD';
+      ctx.font = '9px IBM Plex Mono';
+      ctx.fillText('+' + (queue.length - maxShow) + ' more', qx + qw/2, qy + qh - 6);
+    }
+
+    // workers
+    for (const w of workers) {
+      ctx.fillStyle = '#1A2632';
+      ctx.strokeStyle = w.busy ? '#EBA94A' : '#33475A';
+      roundRect(ctx, w.x - 20, w.y - 14, 56, 28, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = w.busy ? '#EBA94A' : '#9FAEBD';
+      ctx.font = '9.5px IBM Plex Mono';
+      ctx.textAlign = 'center';
+      ctx.fillText(w.busy ? 'working' : 'idle', w.x + 8, w.y + 3);
+      // progress bar
+      if (w.busy) {
+        ctx.fillStyle = 'rgba(235,169,74,0.25)';
+        ctx.fillRect(w.x - 18, w.y + 8, 52, 2);
+        ctx.fillStyle = '#EBA94A';
+        ctx.fillRect(w.x - 18, w.y + 8, 52 * w.progress, 2);
+      }
+    }
+
+    // arrows: producer → queue, queue → workers
+    ctx.strokeStyle = 'rgba(235,169,74,0.45)';
+    ctx.lineWidth = 1;
+    arrow(ctx, 62, 140, 128, 140);
+    for (const w of workers) {
+      arrow(ctx, qx + qw, qy + qh/2, w.x - 22, w.y);
+    }
+
+    // moving tasks
+    for (const t of tasks) {
+      ctx.beginPath();
+      ctx.arc(t.x, t.y, 4, 0, Math.PI*2);
+      ctx.fillStyle = taskColor();
+      ctx.fill();
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y);
+    ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r);
+    ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h);
+    ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r);
+    ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.closePath();
+  }
+  function arrow(ctx, x1, y1, x2, y2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    const ang = Math.atan2(y2-y1, x2-x1);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 6*Math.cos(ang - 0.4), y2 - 6*Math.sin(ang - 0.4));
+    ctx.lineTo(x2 - 6*Math.cos(ang + 0.4), y2 - 6*Math.sin(ang + 0.4));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(235,169,74,0.55)';
+    ctx.fill();
+  }
+
+  let raf;
+  if (!reduceMotion) {
+    raf = requestAnimationFrame(tick);
+  } else {
+    // static render
+    draw();
+  }
+
+  // pause when offscreen to save CPU
+  const heroIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { if (!raf && !reduceMotion) { lastFrame = performance.now(); raf = requestAnimationFrame(tick); } }
+      else { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    });
+  }, {threshold:0.05});
+  heroIo.observe(canvas);
+
+})();
+</script></body></html>

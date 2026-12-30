@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer-Use Automation System — recorded run · Nitin Avula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E141B; --bg-2:#111922; --surface:#151F2A; --surface-2:#1A2632;
+    --line:#243140; --line-bright:#33475A;
+    --text:#E9EEF3; --text-dim:#9FAEBD; --muted:#6C7C8D;
+    --accent:#EBA94A; --ok:#5FB98E; --fail:#D96D6D;
+    --display:"Space Grotesk", sans-serif; --body:"IBM Plex Sans", sans-serif; --mono:"IBM Plex Mono", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+  .wrap{width:100%;max-width:820px}
+  h1{font-family:var(--display);font-size:28px;margin-bottom:8px}
+  p.lead{color:var(--text-dim);line-height:1.6;margin-bottom:18px;font-size:15px}
+  p.lead b{color:var(--text)}
+  .back{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:18px}
+  .stage{border:1px solid var(--line-bright);border-radius:12px;background:var(--surface);overflow:hidden}
+  .head{display:flex;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .head a{color:var(--text-dim);text-decoration:none}
+  canvas{display:block;width:100%;background:var(--bg)}
+  .controls{display:flex;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);flex-wrap:wrap}
+  .controls label{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:9px;flex:1 1 200px;white-space:nowrap}
+  input[type=range]{flex:1;-webkit-appearance:none;height:3px;background:var(--line-bright);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid var(--bg);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid var(--bg);cursor:pointer}
+  button{font-family:var(--mono);font-size:11.5px;background:transparent;color:var(--fail);border:1px solid var(--fail);border-radius:6px;padding:6px 12px;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .stat{padding:11px 16px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:var(--display);font-weight:600;font-size:18px}
+  .stat .lab{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+  @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  .note{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6}
+
+  .viewer{display:grid;grid-template-columns:1.35fr 1fr;gap:0}
+  .shot{background:#000;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);min-height:300px}
+  .shot img{width:100%;display:block}
+  .side{padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .tool{font-family:var(--mono);font-size:13px;color:var(--accent);word-break:break-word}
+  .why{color:var(--text-dim);line-height:1.5}
+  .obs{font-family:var(--mono);font-size:12px;color:var(--ok);word-break:break-word}
+  .url{font-family:var(--mono);font-size:11px;color:var(--text-dim);word-break:break-all}
+  .nav{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+  .nav button{color:var(--accent);border-color:var(--line-bright)}
+  .dots{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line-bright);cursor:pointer}
+  .dots i.on{background:var(--accent)}
+  .outcomes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .outcomes div{padding:12px 16px;border-right:1px solid var(--line);font-size:12.5px;color:var(--text-dim);line-height:1.45}
+  .outcomes div:last-child{border-right:none}
+  .outcomes b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  @media (max-width:700px){.viewer{grid-template-columns:1fr}.shot{border-right:none;border-bottom:1px solid var(--line)}.outcomes{grid-template-columns:1fr}.outcomes div{border-right:none;border-bottom:1px solid var(--line)}}
+</style></head><body><div class="wrap">
+<a class="back" href="../#projects">← back to portfolio</a>
+<h1>Computer-Use Automation System</h1>
+<p class="lead">A real, recorded <b>discovery run</b>: a live Playwright browser on saucedemo.com, with one genuine LLM call (gemini-flash-lite-latest) per step. Each step shows what the agent saw, the tool it chose and why, and what happened. The run ends at the order-review page <b>without</b> placing the order, and is saved as a capability that then <b>replays with no LLM</b>.</p>
+<div class="stage">
+  <div class="head"><span>// discovery run · step <span id="n">1</span>/<span id="tot"></span></span><a href="https://github.com/Nitin172503/computer-use-automation-system/tree/main/evidence" target="_blank" rel="noopener">raw logs ↗</a></div>
+  <div class="viewer">
+    <div class="shot"><img id="img" alt="Browser screenshot before this step"></div>
+    <div class="side">
+      <div><div class="k">page</div><div class="url" id="url"></div></div>
+      <div><div class="k">tool call</div><div class="tool" id="tool"></div></div>
+      <div><div class="k">model reasoning</div><div class="why" id="why"></div></div>
+      <div><div class="k">result</div><div class="obs" id="obs"></div></div>
+    </div>
+  </div>
+  <div class="nav"><button id="prev" type="button">← prev</button><div class="dots" id="dots"></div><button id="play" type="button">❚❚ pause</button><button id="next" type="button">next →</button></div>
+  <div class="outcomes">
+    <div><b style="color:var(--ok)">replay · success</b>Same capability, new inputs (Jane Smith / 10001), no LLM in the loop.</div>
+    <div><b style="color:var(--accent)">replay · business outcome</b>Locked-out user: the login error signal fires and replay reports <code>login_rejected</code>, not a crash.</div>
+    <div><b style="color:var(--fail)">replay · escalation</b>An irreversible step pauses and hands the same live browser session to a person.</div>
+  </div>
+</div>
+<p class="note">Screenshots and log lines are taken unedited from the repository's evidence folder (password redacted).</p>
+</div>
+<script>
+const RUN = {"goal": "Log in as the given user, add the Sauce Labs Backpack to the cart, proceed through checkout using the given first name, last name and zip code, and stop at the checkout overview page that shows the order summary and total. Do NOT click Finish to complete the purchase -- stop right before it.", "model": "gemini-flash-lite-latest", "url": "https://www.saucedemo.com/", "steps": [{"step": 0, "url": "https://www.saucedemo.com/", "n": 3, "tool": "type_text", "input": {"text": "standard_user", "clear_first": true, "ref": 1}, "why": "", "obs": "OK: typed 'standard_user' into [1] textbox \"Username\"", "ok": true, "img": "computer-use/step_000.jpg"}, {"step": 1, "url": "https://www.saucedemo.com/", "n": 3, "tool": "type_text", "input": {"text": "<redacted>", "clear_first": true, "ref": 2}, "why": "Typing the password into the password field so I can authenticate as the given user.", "obs": "OK: typed '<redacted>' into [2] textbox \"Password\"", "ok": true, "img": "computer-use/step_001.jpg"}, {"step": 2, "url": "https://www.saucedemo.com/", "n": 3, "tool": "click", "input": {"ref": 3}, "why": "Clicking the Login button to submit the credentials and access the inventory page.", "obs": "OK: clicked [3] button \"Login\"", "ok": true, "img": "computer-use/step_002.jpg"}, {"step": 3, "url": "https://www.saucedemo.com/inventory.html", "n": 28, "tool": "click", "input": {"ref": 10}, "why": "Clicking the \"Add to cart\" button for the Sauce Labs Backpack to add the item to the cart.", "obs": "OK: clicked [10] button \"Add to cart\"", "ok": true, "img": "computer-use/step_003.jpg"}, {"step": 4, "url": "https://www.saucedemo.com/inventory.html", "n": 23, "tool": "navigate", "input": {"url": "https://www.saucedemo.com/cart.html"}, "why": "Clicking the shopping cart link to view the cart contents and proceed to checkout.", "obs": "OK: navigated to https://www.saucedemo.com/cart.html", "ok": true, "img": "computer-use/step_004.jpg"}, {"step": 5, "url": "https://www.saucedemo.com/cart.html", "n": 13, "tool": "click", "input": {"ref": 10}, "why": "Clicking the Checkout button to proceed to the checkout information page.", "obs": "OK: clicked [10] button \"Checkout\"", "ok": true, "img": "computer-use/step_005.jpg"}, {"step": 6, "url": "https://www.saucedemo.com/checkout-step-one.html", "n": 9, "tool": "type_text", "input": {"ref": 2, "text": "John", "clear_first": true}, "why": "Typing the first name into the First Name field.", "obs": "OK: typed 'John' into [2] textbox \"First Name\"", "ok": true, "img": "computer-use/step_006.jpg"}, {"step": 7, "url": "https://www.saucedemo.com/checkout-step-one.html", "n": 9, "tool": "type_text", "input": {"text": "Doe", "clear_first": true, "ref": 3}, "why": "Typing the last name into the Last Name field.", "obs": "OK: typed 'Doe' into [3] textbox \"Last Name\"", "ok": true, "img": "computer-use/step_007.jpg"}, {"step": 8, "url": "https://www.saucedemo.com/checkout-step-one.html", "n": 9, "tool": "type_text", "input": {"text": "94105", "clear_first": true, "ref": 4}, "why": "Typing the zip code into the Zip/Postal Code field.", "obs": "OK: typed '94105' into [4] textbox \"Zip/Postal Code\"", "ok": true, "img": "computer-use/step_008.jpg"}, {"step": 9, "url": "https://www.saucedemo.com/checkout-step-one.html", "n": 9, "tool": "click", "input": {"ref": 6}, "why": "Clicking the Continue button to proceed to the checkout overview page.", "obs": "OK: clicked [6] button \"Continue\"", "ok": true, "img": "computer-use/step_009.jpg"}, {"step": 10, "url": "https://www.saucedemo.com/checkout-step-two.html", "n": 7, "tool": "finish", "input": {"summary": "Logged in as standard_user, added Sauce Labs Backpack to the cart, proceeded through checkout with John Doe and zip code 94105, and stopped at the checkout overview page right before clicking Finish.", "checkpoint_description": "URL is checkout-step-two.html, showing order summary and total with Finish and Cancel buttons visible without clicking Finish.", "success": true}, "why": "Finishing the task as we have reached the checkout overview page right before the final finish button.", "obs": "Logged in as standard_user, added Sauce Labs Backpack to the cart, proceeded through checkout with John Doe and zip code 94105, and stopped at the checkout overview page right before clicking Finish.", "ok": true, "img": "computer-use/step_010.jpg"}]};
+(function(){
+  const S = RUN.steps; let i = 0, playing = true, timer;
+  const $ = id => document.getElementById(id);
+  $('tot').textContent = S.length;
+  S.forEach((_, k) => { const d = document.createElement('i'); d.onclick = () => { go(k); stop(); }; $('dots').appendChild(d); });
+  function fmt(s){
+    if (s.tool === 'finish') return 'finish(success=' + s.ok + ')';
+    const a = Object.entries(s.input || {}).map(([k, v]) => k + '=' + JSON.stringify(v)).join(', ');
+    return s.tool + '(' + a + ')';
+  }
+  function go(k){
+    i = (k + S.length) % S.length; const s = S[i];
+    $('n').textContent = i + 1;
+    $('img').src = s.img || 'computer-use/final.jpg';
+    $('url').textContent = s.url + '  ·  ' + s.n + ' elements seen';
+    $('tool').textContent = fmt(s);
+    $('why').textContent = s.why || (s.tool === 'finish' ? (s.input && s.input.checkpoint_description) || '' : '—');
+    $('obs').textContent = s.obs || '';
+    [...$('dots').children].forEach((d, k2) => d.classList.toggle('on', k2 === i));
+  }
+  function stop(){ playing = false; clearInterval(timer); $('play').textContent = '▶ play'; }
+  function start(){ playing = true; $('play').textContent = '❚❚ pause'; clearInterval(timer); timer = setInterval(() => go(i + 1), 3200); }
+  $('prev').onclick = () => { go(i - 1); stop(); };
+  $('next').onclick = () => { go(i + 1); stop(); };
+  $('play').onclick = () => playing ? stop() : start();
+  S.forEach(s => { if (s.img) { const im = new Image(); im.src = s.img; } });
+  go(0);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start(); else stop();
+})();
+</script></body></html>
