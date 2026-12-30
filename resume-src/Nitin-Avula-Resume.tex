@@ -1,0 +1,89 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\titleformat{\section}{\bfseries\scshape\raggedright}{}{0em}{}[\vspace{-6pt}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=1pt,itemsep=0pt,parsep=0pt,partopsep=0pt}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{#2}\\
+  \textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
+\newcommand{\entryshort}[2]{\textbf{#1}\hfill\textbf{#2}\par}
+\newcommand{\proj}[2]{\vspace{2pt}\textbf{#1} --- \textit{#2}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Nitin Avula}\\[2pt]
+  \small +1 (352) 219-4654 $|$ \href{mailto:nitina2505@gmail.com}{nitina2505@gmail.com} $|$
+  \href{https://linkedin.com/in/nitin-a-312980333}{linkedin.com/in/nitin-a-312980333} $|$
+  \href{https://github.com/Nitin172503}{github.com/Nitin172503} $|$
+  \href{https://nitin172503.github.io/nitin-portfolio}{nitin172503.github.io/nitin-portfolio}
+\end{center}
+\vspace{-6pt}
+
+\section{Education}
+\entry{University of Florida}{Aug 2024 -- May 2026}{M.S. Computer \& Information Science \& Engineering \quad GPA: 3.7/4.0}{Gainesville, FL}
+\entry{VIT-AP University}{Aug 2020 -- May 2024}{B.Tech, Computer Science \& Business Systems}{}
+\vspace{-2pt}
+\indent Software engineer building distributed systems, AI-powered backends, and production APIs; comfortable at the seam between backend systems and ML. I measure first, change one thing, measure again. Available immediately, open to relocation.
+
+\section{Technical Skills}
+\textbf{Languages:} Go, Python, Java, TypeScript/JavaScript, C++, SQL \quad \textbf{Frontend:} React, Next.js, Three.js, Tailwind CSS\\
+\textbf{Backend \& APIs:} FastAPI, Spring Boot, Flask, Node.js/Express, microservices, event-driven, Kafka, REST, \mbox{WebSockets}\\
+\textbf{AI \& ML:} LLM APIs (Anthropic, OpenAI, Gemini/Ollama), LLM agents \& tool calling, Playwright, RAG, structured outputs, forecasting, Random Forest, Gradient Boosting, Pandas/NumPy\\
+\textbf{Data:} PostgreSQL, MySQL, MongoDB, SQLAlchemy/Alembic, Drizzle ORM, query \& index tuning, execution plans\\
+\textbf{Cloud \& DevOps:} AWS EC2/CloudWatch, Docker, Kubernetes, Prometheus/Grafana, Jenkins, GitHub Actions, Vercel, Render
+
+\section{Experience}
+\entry{Iconize Technologies}{Oct 2023 -- Jun 2024}{Software Engineer Intern}{Gainesville, FL}
+\begin{itemize}
+  \item Built genomic-analytics backend microservices with modular REST APIs, improving query turnaround by 30\%.
+  \item Optimized PostgreSQL via index tuning, execution-plan analysis, and connection pooling, cutting API latency by 40\%.
+  \item Architected workflow orchestration with validation, retries, and fault isolation, lowering pipeline failure rates by 25\%.
+  \item Automated containerized Jenkins deployments with rolling updates and health checks, cutting deploys from 20 to 6 min.
+\end{itemize}
+\vspace{2pt}
+\entry{SmartInternz}{May 2023 -- Jul 2023}{Data Science Intern}{}
+\begin{itemize}
+  \item Delivered a production traffic-prediction system with Random Forest + Gradient Boosting ensembles at 92\% accuracy.
+  \item Deployed a low-latency inference service with memory-aware batching, sustaining P95 under 200ms under concurrency.
+  \item Built scalable SQL and Python preprocessing pipelines to clean, transform, and validate high-volume datasets.
+  \item Set up real-time AWS CloudWatch metrics, logs, and alarms, lowering anomaly detection time by 35\%.
+\end{itemize}
+
+\section{Projects}
+\proj{Warehouse Inventory \& Fulfillment System \href{https://warehouse-wms-yh3k.onrender.com}{\underline{\small live}}}{Python, FastAPI, PostgreSQL, React, TypeScript, WebSockets, Docker}
+\begin{itemize}
+  \item Live full-stack WMS: an agent routes each order to the cheapest site (distance $\times$ rate + robot backlog), splits, or backorders, re-planning when a site goes offline; robots plan A* pick tours; shelf cameras feed counts.
+  \item Append-only stock ledger updated in one transaction with on-hand stock under row locks, so no two orders promise the same units; lot/expiry tracking with FEFO picking, blind cycle counts with approvals, receiving/returns, shrink reports.
+  \item Nightly ridge-regression forecasts draft purchase orders at a 95\% service level; four roles enforced server-side, one-time invite links, sign-out everywhere; installable PWA. 149 tests in CI on PostgreSQL 16.
+\end{itemize}
+\proj{CineView --- Movie Ticketing \href{https://scratch-2026-12-11-0bb1d0.vercel.app}{\underline{\small live}}}{Next.js, TypeScript, Three.js, Neon Postgres, Drizzle ORM, Vercel}
+\begin{itemize}
+  \item 3D seat picker that renders the real view of the screen from your exact seat with a Three.js camera at that seat's eye height, giving true keystone skew for off-center seats and 2D/3D/IMAX screen geometry.
+  \item Live 5-minute seat holds so two buyers see each other's picks; a (showtime, seat) primary key makes double-booking impossible. Surge/early-bird pricing, loyalty tiers, referrals, waitlist emails, QR wallet tickets, admin analytics.
+\end{itemize}
+\proj{Computer-Use Automation System}{Python, Playwright, LLM agents (Anthropic, Gemini), Pydantic}
+\begin{itemize}
+  \item LLM agent discovers a web workflow via tool calls and saves it as a typed, versioned capability that replays deterministically with no LLM, using ranked locator fallback chains; irreversible steps escalate to a human.
+\end{itemize}
+\proj{Distributed Task Queue}{Go, Redis, Prometheus, Grafana, Lua}
+\begin{itemize}
+  \item Pluggable broker (in-memory or Redis) with crash-safe atomic Lua dequeue, a visibility-timeout reaper for dead workers, backpressure, dead-letter retry, and Prometheus/Grafana dashboards.
+\end{itemize}
+\proj{AI Software Engineering Copilot}{Go, React, TypeScript, Ollama/Gemini}
+\begin{itemize}
+  \item LLM reviews an uploaded repo (architecture, bugs, refactors, tests) with bounded context and zip-slip-safe ingest.
+\end{itemize}
+
+\end{document}
